@@ -1,0 +1,7 @@
+# Not copied by `quarto use template`: only template.qmd and the extension are
+index.qmd
+showcase.qmd
+README.md
+LICENSE
+.gitlab-ci.yml
+.gitignore

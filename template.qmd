@@ -1,0 +1,64 @@
+---
+title: "My Solo Adventure"
+ruleset: ""
+genre: ""
+player: ""
+pcs:
+  - [PC:Hero]
+tools: ""
+themes: ""
+tone: ""
+notes: ""
+filters:
+  - lonelog
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    toc-expand: true
+    theme:
+      light: [flatly]
+      dark: [darkly]
+  typst:
+    font-paths: [_extensions/lonelog/fonts]
+    toc: true
+    papersize: a4
+    margin: {x: 2.2cm, y: 2.2cm}
+lonelog:
+  index: true
+  map: true
+  theme: none   # none | fantasy | scifi | noir | terminal
+---
+
+```lonelog
+tbl: Oracle (d6)
+  1: No, and
+  2: No
+  3: No, but
+  4: Yes, but
+  5: Yes
+  6: Yes, and
+```
+
+## Session 1
+
+*Date: | Duration: | Scenes: S1*
+
+**Recap:**
+
+**Goals:**
+
+```lonelog
+[PC:Hero|HP 6|XP 0]
+[Thread:The first adventure|Open]
+```
+
+### S1 *Opening scene*
+
+```lonelog
+@ What your character does
+d: d20=12 vs 11 -> Success
+? A question for the oracle (Likely)
+d: d6=4 -> Yes, but
+=> What happens because of it
+```

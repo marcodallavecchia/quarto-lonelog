@@ -1,0 +1,21 @@
+variables:
+  QUARTO_VERSION: "1.11.9"
+
+default:
+  image: debian:bookworm-slim
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends curl ca-certificates
+    - curl -fsSL -o quarto.deb "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.deb"
+    - dpkg -i quarto.deb && rm quarto.deb
+    - quarto --version
+
+pages:
+  stage: deploy
+  script:
+    - quarto render index.qmd --output-dir public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

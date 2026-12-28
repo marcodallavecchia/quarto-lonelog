@@ -1,0 +1,218 @@
+/* Lonelog themes. Activated with  html[data-ll-theme="<name>"]  (set by the filter option
+   `lonelog: {theme: fantasy}` or by the reader through the toolbar picker). */
+
+html[data-ll-theme] { --bs-body-bg: var(--ll-page); --bs-body-color: var(--ll-ink); }
+html[data-ll-theme] body, html[data-ll-theme] #quarto-content, html[data-ll-theme] main.content {
+  background: var(--ll-page); color: var(--ll-ink); font-family: var(--ll-body-font, inherit);
+}
+html[data-ll-theme] body { background-image: var(--ll-page-img, none); background-attachment: fixed; }
+html[data-ll-theme] h1, html[data-ll-theme] h2, html[data-ll-theme] h3, html[data-ll-theme] h4,
+html[data-ll-theme] .title, html[data-ll-theme] .subtitle { color: var(--ll-head, var(--ll-ink)); font-family: var(--ll-head-font, inherit); }
+html[data-ll-theme] a { color: var(--ll-link, var(--ll-accent)); }
+html[data-ll-theme] #TOC, html[data-ll-theme] nav[role="doc-toc"], html[data-ll-theme] #quarto-margin-sidebar { color: var(--ll-ink); }
+html[data-ll-theme] #quarto-margin-sidebar .nav-link, html[data-ll-theme] nav[role="doc-toc"] a { color: color-mix(in srgb, var(--ll-ink) 75%, transparent); }
+html[data-ll-theme] #quarto-margin-sidebar .nav-link.active, html[data-ll-theme] nav[role="doc-toc"] a.active { color: var(--ll-accent); }
+html[data-ll-theme] code, html[data-ll-theme] pre { background: color-mix(in srgb, var(--ll-ink) 7%, transparent); color: var(--ll-ink); }
+html[data-ll-theme] .ll-pop, html[data-ll-theme] .ll-codex, html[data-ll-theme] .ll-toolbar { --bs-body-bg: var(--ll-page); --bs-body-color: var(--ll-ink); }
+html[data-ll-theme] .ll-toolbar select {
+  font: 600 .74rem var(--ll-sans); border-radius: 99px; border: 0; padding: .22rem .5rem; cursor: pointer;
+  background: var(--ll-card-2); color: inherit; box-shadow: inset 0 0 0 1px var(--ll-line-strong);
+}
+.ll-toolbar select { font: 600 .74rem var(--ll-sans); border-radius: 99px; border: 0; padding: .22rem .5rem; cursor: pointer; background: var(--ll-card-2); color: inherit; box-shadow: inset 0 0 0 1px var(--ll-line-strong); }
+
+/* =====================================================================
+   FANTASY — illuminated manuscript: parchment, oxblood, gold leaf
+   ===================================================================== */
+html[data-ll-theme="fantasy"] {
+  --ll-page: #f4ead2; --ll-ink: #34261a; --ll-head: #5a1622; --ll-link: #7a1f2e;
+  --ll-page-img: radial-gradient(ellipse at 50% 0%, #fbf3dc 0%, #f4ead2 55%, #e9dab8 100%);
+  --ll-body-font: "EB Garamond", Garamond, "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --ll-head-font: "Cinzel", "Trajan Pro", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --ll-serif: "EB Garamond", Garamond, "Palatino Linotype", Palatino, Georgia, serif;
+  --ll-sans: "EB Garamond", Garamond, "Palatino Linotype", Palatino, Georgia, serif;
+  --ll-accent: #7a1f2e; --ll-ask: #5b3a8a; --ll-event: #b8860b; --ll-world: #8a6420;
+  --ll-great: #b8860b; --ll-good: #3f7a3c; --ll-mixed: #b9731b; --ll-bad: #a3262a; --ll-worse: #5a1622; --ll-neutral: #7d6b55;
+  --ll-line: color-mix(in srgb, #5a3a12 22%, transparent); --ll-line-strong: color-mix(in srgb, #5a3a12 42%, transparent);
+  --ll-card: color-mix(in srgb, #fff8e2 55%, transparent); --ll-card-2: color-mix(in srgb, #8a6420 11%, transparent);
+  --ll-muted: #7b6648;
+  --fx-paper: #fff8e2; --fx-gold: #8a6420; --fx-ox: #7a1f2e; --fx-ox-ink: #f6e7b8; --fx-gilt: #b8860b; --fx-ask: #5b3a8a;
+  --fx-doc-1: #e7d3a0aa; --fx-doc-2: #efe0b8aa;
+}
+html[data-ll-theme="fantasy"] main { font-size: 1.18rem; font-weight: 500; line-height: 1.55; }
+html[data-ll-theme="fantasy"] .ll-action .ll-rb, html[data-ll-theme="fantasy"] .ll-question .ll-rb, html[data-ll-theme="fantasy"] .ll-cons .ll-rb, html[data-ll-theme="fantasy"] .ll-event .ll-rb, html[data-ll-theme="fantasy"] .ll-prose { font-size: 1.18rem; }
+html[data-ll-theme="fantasy"] h2.ll-session, html[data-ll-theme="fantasy"] h2.ll-interlude {
+  font-variant: small-caps; letter-spacing: .06em; text-align: center; border-bottom: 0; padding: .2rem 0 1.1rem; margin-top: 3.2rem;
+  background: linear-gradient(90deg, transparent, var(--fx-gold) 30%, var(--fx-gold) 70%, transparent) bottom/100% 1px no-repeat;
+  position: relative;
+}
+html[data-ll-theme="fantasy"] h2.ll-session::after, html[data-ll-theme="fantasy"] h2.ll-interlude::after {
+  content: "❦"; position: absolute; left: 50%; bottom: -.7rem; transform: translateX(-50%); padding: 0 .6rem;
+  background: var(--ll-page); color: var(--fx-gold); font-size: 1rem; letter-spacing: 0;
+}
+html[data-ll-theme="fantasy"] h3.ll-scene { font-variant: small-caps; letter-spacing: .04em; }
+html[data-ll-theme="fantasy"] .ll-sid { background: var(--fx-ox); color: var(--fx-ox-ink); border-radius: 3px 3px 12px 12px; box-shadow: 0 0 0 1px var(--fx-gilt), 0 0 0 3px color-mix(in srgb, var(--fx-ox) 20%, transparent); font-family: var(--ll-head-font); }
+html[data-ll-theme="fantasy"] .ll-sid[data-kind="flashback"] { background: transparent; color: var(--fx-ox); outline-color: var(--fx-ox); }
+html[data-ll-theme="fantasy"] .ll-sctx { font-family: var(--ll-serif); }
+html[data-ll-theme="fantasy"] .ll-beat { border-radius: 2px 8px 8px 2px; background: color-mix(in srgb, var(--fx-paper) 55%, transparent); box-shadow: 0 1px 0 color-mix(in srgb, var(--fx-gold) 20%, transparent), 0 0 0 1px color-mix(in srgb, var(--fx-gold) 13%, transparent); }
+html[data-ll-theme="fantasy"] .ll-sym { background: var(--fx-ox); color: var(--fx-ox-ink); font-family: var(--ll-serif); }
+html[data-ll-theme="fantasy"] .ll-question > .ll-sym { background: var(--fx-ask); }
+html[data-ll-theme="fantasy"] .ll-pill { font-family: var(--ll-head-font); font-variant: small-caps; letter-spacing: .06em; text-transform: lowercase; font-size: .82rem; }
+html[data-ll-theme="fantasy"] .ll-tag { background: color-mix(in srgb, var(--c) 10%, var(--fx-paper)); font-family: var(--ll-serif); font-size: .84rem; }
+html[data-ll-theme="fantasy"] .ll-callout, html[data-ll-theme="fantasy"] .ll-cover, html[data-ll-theme="fantasy"] .ll-hdr {
+  background: color-mix(in srgb, var(--fx-paper) 60%, transparent); border: 1px solid var(--fx-gold); box-shadow: inset 0 0 0 3px var(--ll-page), inset 0 0 0 4px color-mix(in srgb, var(--fx-gold) 40%, transparent); border-radius: 3px;
+}
+html[data-ll-theme="fantasy"] .ll-callout.ll-recap, html[data-ll-theme="fantasy"] .ll-callout.ll-goals, html[data-ll-theme="fantasy"] .ll-callout.ll-hook { border-left: 1px solid var(--fx-gold); }
+html[data-ll-theme="fantasy"] .ll-cover { border-left: 1px solid var(--fx-gold); padding: 1.4rem 1.8rem; }
+html[data-ll-theme="fantasy"] .ll-block { border-radius: 3px; background: color-mix(in srgb, var(--fx-paper) 45%, transparent); }
+html[data-ll-theme="fantasy"] .ll-block-h { font-family: var(--ll-head-font); letter-spacing: .2em; border-radius: 0; }
+html[data-ll-theme="fantasy"] .ll-rn { font-family: var(--ll-head-font); }
+html[data-ll-theme="fantasy"] blockquote.ll-doc { background: linear-gradient(180deg, var(--fx-doc-1), var(--fx-doc-2)); box-shadow: inset 0 0 18px color-mix(in srgb, var(--fx-gold) 33%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--fx-gold) 47%, transparent); }
+html[data-ll-theme="fantasy"] .ll-divider::before, html[data-ll-theme="fantasy"] .ll-divider::after { border-top: 1px double var(--fx-gold); }
+html[data-ll-theme="fantasy"] .ll-line .ll-said { border-radius: 4px; }
+html[data-ll-theme="fantasy"] .ll-toolbar button[aria-pressed="true"] { background: var(--fx-ox); }
+
+
+/* Fantasy after dark: the same manuscript by candlelight (follows the site's dark mode) */
+html[data-ll-theme="fantasy"].ll-site-dark {
+  --ll-page: #1a140e; --ll-ink: #eadcbf; --ll-head: #e7b864; --ll-link: #e59a7f;
+  --ll-page-img: radial-gradient(ellipse at 50% 0%, #2a2016 0%, #1a140e 55%, #120d08 100%);
+  --ll-accent: #d9707f; --ll-ask: #b597e6; --ll-event: #e2b13c; --ll-world: #d1a95c;
+  --ll-great: #f0c64a; --ll-good: #8fca7c; --ll-mixed: #e8a04a; --ll-bad: #ef7469; --ll-worse: #d9707f; --ll-neutral: #b3a081;
+  --ll-line: color-mix(in srgb, #e7c98f 18%, transparent); --ll-line-strong: color-mix(in srgb, #e7c98f 36%, transparent);
+  --ll-card: color-mix(in srgb, #3a2c1c 55%, transparent); --ll-card-2: color-mix(in srgb, #e7c98f 10%, transparent);
+  --ll-muted: #b39d78;
+  --fx-paper: #2b2116; --fx-gold: #c99a45; --fx-ox: #8e2a3a; --fx-ox-ink: #f6e7b8; --fx-gilt: #d9a52b; --fx-ask: #7a58b0;
+  --fx-doc-1: #2e2418cc; --fx-doc-2: #261d13cc;
+  color-scheme: dark;
+}
+html[data-ll-theme="fantasy"].ll-site-dark .ll-sid[data-kind="flashback"] { color: #e59a7f; outline-color: #e59a7f; }
+
+/* =====================================================================
+   SCI-FI — dark console: navy glass, cyan and magenta neon, chamfered edges
+   ===================================================================== */
+html[data-ll-theme="scifi"] {
+  --ll-page: #070b17; --ll-ink: #cfe3ff; --ll-head: #5ff3ff; --ll-link: #5ff3ff;
+  --ll-page-img: linear-gradient(rgba(95,243,255,.045) 1px, transparent 1px) 0 0/100% 4px, radial-gradient(ellipse at 20% 0%, #10224a 0%, #070b17 55%);
+  --ll-body-font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --ll-head-font: "Orbitron", "Eurostile", "Bank Gothic", "Segoe UI", system-ui, sans-serif;
+  --ll-serif: "Inter", "Segoe UI", system-ui, sans-serif;
+  --ll-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --ll-mono: "JetBrains Mono", "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ll-accent: #2fb8ff; --ll-ask: #c07bff; --ll-event: #ffb02e; --ll-world: #5ff3ff;
+  --ll-great: #3dffd0; --ll-good: #46e68a; --ll-mixed: #ffc233; --ll-bad: #ff5c7a; --ll-worse: #ff2e9a; --ll-neutral: #7189b3;
+  --ll-line: rgba(95,243,255,.18); --ll-line-strong: rgba(95,243,255,.38);
+  --ll-card: rgba(32,60,120,.22); --ll-card-2: rgba(95,243,255,.10); --ll-muted: #7f98c4;
+}
+html[data-ll-theme="scifi"] h1, html[data-ll-theme="scifi"] h2, html[data-ll-theme="scifi"] .title { text-transform: uppercase; letter-spacing: .12em; text-shadow: 0 0 14px #5ff3ff66; }
+html[data-ll-theme="scifi"] h2.ll-session, html[data-ll-theme="scifi"] h2.ll-interlude { border-bottom: 1px solid #5ff3ff66; box-shadow: 0 6px 12px -10px #5ff3ff; font-size: 1.5rem; }
+html[data-ll-theme="scifi"] h3.ll-scene { text-transform: uppercase; letter-spacing: .08em; font-size: 1.1rem; font-family: var(--ll-head-font); }
+html[data-ll-theme="scifi"] .ll-sctx { font-style: normal; font-family: var(--ll-sans); letter-spacing: .02em; text-transform: none; color: var(--ll-ink); opacity: .9; }
+html[data-ll-theme="scifi"] .ll-sid { background: #2fb8ff; color: #04101f; border-radius: 0; clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px)); padding-right: .9em; box-shadow: none; font-family: var(--ll-mono); }
+html[data-ll-theme="scifi"] .ll-sid[data-kind="flashback"] { background: #c07bff; color: #12041f; outline: 0; }
+html[data-ll-theme="scifi"] .ll-sid[data-kind="montage"] { background: #ffb02e; }
+html[data-ll-theme="scifi"] .ll-beat { border-radius: 0; border-left-width: 3px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 12%, transparent), rgba(32,60,120,.18) 40%); box-shadow: inset 0 0 0 1px rgba(95,243,255,.10); }
+html[data-ll-theme="scifi"] .ll-beat.ll-tone-great::before, html[data-ll-theme="scifi"] .ll-beat.ll-tone-worse::before { filter: brightness(1.4) drop-shadow(0 0 4px var(--tone)); }
+html[data-ll-theme="scifi"] .ll-sym { border-radius: 2px; background: var(--ll-accent); color: #04101f; font-family: var(--ll-mono); }
+html[data-ll-theme="scifi"] .ll-roll > .ll-sym, html[data-ll-theme="scifi"] .ll-tbl > .ll-sym { background: transparent; color: var(--ll-muted); box-shadow: inset 0 0 0 1px var(--ll-line-strong); }
+html[data-ll-theme="scifi"] .ll-question > .ll-sym { background: #c07bff; }
+html[data-ll-theme="scifi"] .ll-action .ll-rb, html[data-ll-theme="scifi"] .ll-question .ll-rb, html[data-ll-theme="scifi"] .ll-cons .ll-rb, html[data-ll-theme="scifi"] .ll-event .ll-rb { font-family: var(--ll-sans); font-size: .98rem; }
+html[data-ll-theme="scifi"] .ll-prose { font-family: var(--ll-sans); font-size: 1rem; }
+html[data-ll-theme="scifi"] .ll-pill { border-radius: 2px; color: #04101f; text-transform: uppercase; letter-spacing: .1em; font-size: .68rem; box-shadow: 0 0 10px color-mix(in srgb, currentColor 0%, transparent), 0 0 8px -1px var(--tone, transparent); }
+html[data-ll-theme="scifi"] .ll-pill.ll-tone-great { box-shadow: 0 0 10px #3dffd0aa; } html[data-ll-theme="scifi"] .ll-pill.ll-tone-bad { box-shadow: 0 0 10px #ff5c7aaa; } html[data-ll-theme="scifi"] .ll-pill.ll-tone-worse { box-shadow: 0 0 10px #ff2e9aaa; }
+html[data-ll-theme="scifi"] .ll-tag { border-radius: 3px; background: color-mix(in srgb, var(--c) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent); font-family: var(--ll-mono); font-size: .72rem; }
+html[data-ll-theme="scifi"] .ll-callout, html[data-ll-theme="scifi"] .ll-cover, html[data-ll-theme="scifi"] .ll-hdr {
+  border-radius: 0; background: rgba(32,60,120,.25); border: 1px solid rgba(95,243,255,.35); box-shadow: 0 0 22px -10px #5ff3ff, inset 0 0 30px -20px #5ff3ff;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+html[data-ll-theme="scifi"] .ll-cover dt, html[data-ll-theme="scifi"] .ll-sm em { font-family: var(--ll-mono); color: #5ff3ff; }
+html[data-ll-theme="scifi"] .ll-block { border-radius: 0; background: rgba(32,60,120,.18); border-color: color-mix(in srgb, var(--b) 60%, transparent); }
+html[data-ll-theme="scifi"] .ll-block-h { border-radius: 0; font-family: var(--ll-mono); letter-spacing: .24em; background: color-mix(in srgb, var(--b) 18%, transparent); }
+html[data-ll-theme="scifi"] .ll-rn { border-radius: 0; font-family: var(--ll-mono); color: #04101f; clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); padding-right: 1rem; }
+html[data-ll-theme="scifi"] .ll-card:not(.ll-card-major):not(.ll-card-minor) { box-shadow: 0 0 0 1px #5ff3ff88, 0 0 10px -2px #5ff3ff; }
+html[data-ll-theme="scifi"] blockquote.ll-doc { font-family: var(--ll-mono); font-style: normal; font-size: .9rem; background: rgba(95,243,255,.07); color: #9be9ff; box-shadow: inset 2px 0 0 #5ff3ff; border-radius: 0; }
+html[data-ll-theme="scifi"] blockquote.ll-doc::before { content: "// intercepted transmission"; color: #5ff3ff; background: var(--ll-page); letter-spacing: .08em; }
+html[data-ll-theme="scifi"] .ll-line .ll-said { border-radius: 0; font-style: normal; font-family: var(--ll-sans); }
+html[data-ll-theme="scifi"] .ll-divider { color: #5ff3ff; font-family: var(--ll-mono); }
+html[data-ll-theme="scifi"] .ll-map .ll-map-room.is-active rect { fill: rgba(47,184,255,.25); }
+html[data-ll-theme="scifi"] .ll-toolbar button[aria-pressed="true"] { background: #2fb8ff; color: #04101f; }
+html[data-ll-theme="scifi"] .ll-nl { font-family: var(--ll-mono); }
+
+/* =====================================================================
+   NOIR — typewriter, newsprint, one red accent
+   ===================================================================== */
+html[data-ll-theme="noir"] {
+  --ll-page: #efede8; --ll-ink: #141414; --ll-head: #0b0b0b; --ll-link: #a31616;
+  --ll-body-font: "Special Elite", "American Typewriter", "Courier Prime", "Courier New", Courier, monospace;
+  --ll-head-font: "Special Elite", "American Typewriter", "Courier New", Courier, monospace;
+  --ll-serif: "Special Elite", "American Typewriter", "Courier Prime", "Courier New", Courier, monospace;
+  --ll-sans: "Special Elite", "American Typewriter", "Courier Prime", "Courier New", Courier, monospace;
+  --ll-accent: #141414; --ll-ask: #4a4a4a; --ll-event: #a31616; --ll-world: #5d5d5d;
+  --ll-great: #141414; --ll-good: #3c3c3c; --ll-mixed: #7a7a7a; --ll-bad: #a31616; --ll-worse: #6e0d0d; --ll-neutral: #9a9a9a;
+  --ll-line: rgba(0,0,0,.2); --ll-line-strong: rgba(0,0,0,.45); --ll-card: rgba(0,0,0,.045); --ll-card-2: rgba(0,0,0,.08); --ll-muted: #5d5d5d;
+}
+html[data-ll-theme="noir"] main { font-size: .96rem; }
+html[data-ll-theme="noir"] h2.ll-session, html[data-ll-theme="noir"] h2.ll-interlude { text-transform: uppercase; letter-spacing: .18em; border-bottom: 3px double #141414; font-size: 1.35rem; }
+html[data-ll-theme="noir"] h3.ll-scene { text-transform: uppercase; letter-spacing: .1em; font-size: 1.05rem; }
+html[data-ll-theme="noir"] .ll-sid { background: #141414; color: #efede8; border-radius: 0; }
+html[data-ll-theme="noir"] .ll-sid[data-kind="flashback"] { background: transparent; color: #141414; outline-color: #141414; }
+html[data-ll-theme="noir"] .ll-sctx { font-style: normal; }
+html[data-ll-theme="noir"] .ll-beat { border-radius: 0; background: transparent; border-left-width: 4px; border-bottom: 1px dotted var(--ll-line-strong); }
+html[data-ll-theme="noir"] .ll-sym { background: #141414; color: #efede8; border-radius: 0; }
+html[data-ll-theme="noir"] .ll-event > .ll-sym { background: #a31616; color: #fff; }
+html[data-ll-theme="noir"] .ll-action .ll-rb, html[data-ll-theme="noir"] .ll-question .ll-rb, html[data-ll-theme="noir"] .ll-cons .ll-rb, html[data-ll-theme="noir"] .ll-prose { font-family: var(--ll-serif); font-size: .98rem; }
+html[data-ll-theme="noir"] .ll-pill { border-radius: 0; background: #141414; color: #efede8; text-transform: uppercase; letter-spacing: .12em; font-size: .66rem; }
+html[data-ll-theme="noir"] .ll-pill.ll-tone-bad, html[data-ll-theme="noir"] .ll-pill.ll-tone-worse { background: #a31616; color: #fff; }
+html[data-ll-theme="noir"] .ll-pill.ll-tone-mixed, html[data-ll-theme="noir"] .ll-pill.ll-tone-neutral { background: #8a8a8a; }
+html[data-ll-theme="noir"] .ll-tag { border-radius: 0; background: transparent; font-family: var(--ll-mono); font-size: .72rem; box-shadow: inset 0 0 0 1px #141414; --c: #141414 !important; }
+html[data-ll-theme="noir"] .ll-tag.ll-t-F, html[data-ll-theme="noir"] .ll-tag.ll-t-Clock { --c: #a31616 !important; }
+html[data-ll-theme="noir"] .ll-callout, html[data-ll-theme="noir"] .ll-cover, html[data-ll-theme="noir"] .ll-hdr { border-radius: 0; background: transparent; border: 1px solid #141414; border-left: 6px solid #141414; }
+html[data-ll-theme="noir"] .ll-block { border-radius: 0; background: transparent; --b: #141414 !important; border-left-width: 6px; }
+html[data-ll-theme="noir"] .ll-block-combat { --b: #a31616 !important; }
+html[data-ll-theme="noir"] .ll-block-h { border-radius: 0; }
+html[data-ll-theme="noir"] .ll-rn { background: #141414 !important; color: #efede8 !important; border-radius: 0; }
+html[data-ll-theme="noir"] blockquote.ll-doc { border-radius: 0; background: #fff; box-shadow: 3px 3px 0 #141414, inset 0 0 0 1px #141414; font-style: normal; transform: rotate(-.3deg); }
+html[data-ll-theme="noir"] blockquote.ll-doc::before { background: #efede8; color: #141414; }
+html[data-ll-theme="noir"] .ll-line .ll-said { border-radius: 0; background: transparent; box-shadow: inset 0 -1px 0 #141414; }
+html[data-ll-theme="noir"] .ll-toolbar button[aria-pressed="true"] { background: #141414; color: #efede8; }
+html[data-ll-theme="noir"] .ll-map-room rect { fill: #fff; }
+html[data-ll-theme="noir"] img, html[data-ll-theme="noir"] .ll-mapfig { filter: grayscale(1) contrast(1.1); }
+
+/* =====================================================================
+   TERMINAL — phosphor green on black, everything monospaced
+   ===================================================================== */
+html[data-ll-theme="terminal"] {
+  --ll-page: #050805; --ll-ink: #7dff7d; --ll-head: #b6ffb6; --ll-link: #b6ffb6;
+  --ll-page-img: repeating-linear-gradient(0deg, rgba(125,255,125,.035) 0 1px, transparent 1px 3px);
+  --ll-body-font: "IBM Plex Mono", "JetBrains Mono", "Cascadia Mono", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --ll-head-font: var(--ll-body-font); --ll-serif: var(--ll-body-font); --ll-sans: var(--ll-body-font); --ll-mono: var(--ll-body-font);
+  --ll-accent: #7dff7d; --ll-ask: #ffd24a; --ll-event: #ffb000; --ll-world: #5fd35f;
+  --ll-great: #b6ffb6; --ll-good: #5fe05f; --ll-mixed: #ffb000; --ll-bad: #ff6b4a; --ll-worse: #ff3b3b; --ll-neutral: #4f8f4f;
+  --ll-line: rgba(125,255,125,.2); --ll-line-strong: rgba(125,255,125,.42); --ll-card: rgba(125,255,125,.05); --ll-card-2: rgba(125,255,125,.1); --ll-muted: #4fbf4f;
+}
+html[data-ll-theme="terminal"] body { text-shadow: 0 0 4px rgba(125,255,125,.35); }
+html[data-ll-theme="terminal"] h2.ll-session::before { content: "$ "; opacity: .6; } html[data-ll-theme="terminal"] h3.ll-scene::before { content: "> "; opacity: .6; }
+html[data-ll-theme="terminal"] h2.ll-session, html[data-ll-theme="terminal"] h2.ll-interlude { border-bottom: 1px dashed var(--ll-line-strong); font-size: 1.3rem; }
+html[data-ll-theme="terminal"] .ll-sid { background: transparent; color: var(--ll-head); box-shadow: inset 0 0 0 1px currentColor; border-radius: 0; }
+html[data-ll-theme="terminal"] .ll-sctx { font-style: normal; }
+html[data-ll-theme="terminal"] .ll-beat { border-radius: 0; background: transparent; border-left: 2px solid var(--tone); }
+html[data-ll-theme="terminal"] .ll-sym { background: transparent; color: var(--ll-ink); border-radius: 0; box-shadow: inset 0 0 0 1px currentColor; }
+html[data-ll-theme="terminal"] .ll-action .ll-rb, html[data-ll-theme="terminal"] .ll-question .ll-rb, html[data-ll-theme="terminal"] .ll-cons .ll-rb, html[data-ll-theme="terminal"] .ll-event .ll-rb, html[data-ll-theme="terminal"] .ll-prose { font-size: .92rem; font-style: normal; }
+html[data-ll-theme="terminal"] .ll-question .ll-rb { color: var(--ll-ask); }
+html[data-ll-theme="terminal"] .ll-pill { border-radius: 0; background: transparent !important; color: var(--tonecol, currentColor); box-shadow: inset 0 0 0 1px currentColor; text-transform: uppercase; }
+html[data-ll-theme="terminal"] .ll-pill::before { content: "["; } html[data-ll-theme="terminal"] .ll-pill::after { content: "]"; }
+html[data-ll-theme="terminal"] .ll-pill.ll-tone-great, html[data-ll-theme="terminal"] .ll-pill.ll-tone-good { color: #b6ffb6; } html[data-ll-theme="terminal"] .ll-pill.ll-tone-mixed { color: #ffb000; }
+html[data-ll-theme="terminal"] .ll-pill.ll-tone-bad { color: #ff6b4a; } html[data-ll-theme="terminal"] .ll-pill.ll-tone-worse { color: #ff3b3b; } html[data-ll-theme="terminal"] .ll-pill.ll-tone-neutral { color: #6fcf6f; }
+html[data-ll-theme="terminal"] .ll-tag { border-radius: 0; font-size: .72rem; }
+html[data-ll-theme="terminal"] .ll-callout, html[data-ll-theme="terminal"] .ll-cover, html[data-ll-theme="terminal"] .ll-hdr, html[data-ll-theme="terminal"] .ll-block { border-radius: 0; background: transparent; border: 1px solid var(--ll-line-strong); }
+html[data-ll-theme="terminal"] .ll-block-h, html[data-ll-theme="terminal"] .ll-rn { border-radius: 0; background: transparent; color: var(--ll-head); box-shadow: inset 0 -1px 0 var(--ll-line-strong); }
+html[data-ll-theme="terminal"] .ll-rn { box-shadow: inset 0 0 0 1px currentColor; }
+html[data-ll-theme="terminal"] blockquote.ll-doc { border-radius: 0; background: transparent; font-style: normal; box-shadow: inset 0 0 0 1px var(--ll-line-strong); color: #b6ffb6; }
+html[data-ll-theme="terminal"] .ll-line .ll-said { border-radius: 0; background: transparent; font-style: normal; box-shadow: inset 2px 0 0 var(--ll-line-strong); }
+html[data-ll-theme="terminal"] .ll-toolbar button[aria-pressed="true"] { background: #7dff7d; color: #050805; }
+html[data-ll-theme="terminal"] .ll-card { box-shadow: 0 0 0 1px #7dff7d88; }
+
+@media print { html[data-ll-theme] body { background-image: none; } }
+
+/* the consequence arrow stays a bare glyph in every theme */
+html[data-ll-theme] .ll-cons > .ll-sym { background: transparent !important; color: var(--ll-muted) !important; box-shadow: none !important; border-radius: 0; }

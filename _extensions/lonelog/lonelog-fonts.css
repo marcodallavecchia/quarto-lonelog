@@ -1,0 +1,17 @@
+/* Theme fonts (SIL OFL 1.1, Latin subsets).  See fonts/OFL.txt */
+@font-face { font-family: "Cinzel"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Cinzel_400Regular.woff2") format("woff2"); }
+@font-face { font-family: "Cinzel"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Cinzel_700Bold.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/EBGaramond_400Regular.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/EBGaramond_400Regular_Italic.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/EBGaramond_700Bold.woff2") format("woff2"); }
+@font-face { font-family: "Orbitron"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Orbitron_400Regular.woff2") format("woff2"); }
+@font-face { font-family: "Orbitron"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Orbitron_700Bold.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Inter_400Regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Inter_700Bold.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/JetBrainsMono_400Regular.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/JetBrainsMono_700Bold.woff2") format("woff2"); }
+@font-face { font-family: "Special Elite"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/SpecialElite_400Regular.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/IBMPlexMono_400Regular.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/IBMPlexMono_700Bold.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/EBGaramond_500Medium.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 500; font-style: italic; font-display: swap; src: url("fonts/EBGaramond_500Medium_Italic.woff2") format("woff2"); }

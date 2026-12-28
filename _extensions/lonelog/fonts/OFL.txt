@@ -1,0 +1,14 @@
+The fonts in this folder are Latin subsets of the following families, all licensed under the
+SIL Open Font License, Version 1.1 (https://openfontlicense.org):
+
+  Cinzel            Copyright 2012 The Cinzel Project Authors
+  EB Garamond       Copyright 2017 The EB Garamond Project Authors
+  Orbitron          Copyright 2018 The Orbitron Project Authors
+  Inter             Copyright 2020 The Inter Project Authors
+  JetBrains Mono    Copyright 2020 The JetBrains Mono Project Authors
+  Special Elite     Copyright 2010 The Special Elite Project Authors
+  IBM Plex Mono     Copyright 2017 IBM Corp.
+
+They are redistributed unmodified apart from subsetting (character range reduced). The fonts may be
+used, studied, modified and redistributed freely, but not sold by themselves. The full license text is at
+https://openfontlicense.org/open-font-license-official-text/ .

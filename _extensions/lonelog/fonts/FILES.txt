@@ -1,0 +1,16 @@
+Cinzel_400Regular
+Cinzel_700Bold
+EBGaramond_400Regular
+EBGaramond_400Regular_Italic
+EBGaramond_700Bold
+Orbitron_400Regular
+Orbitron_700Bold
+Inter_400Regular
+Inter_700Bold
+JetBrainsMono_400Regular
+JetBrainsMono_700Bold
+SpecialElite_400Regular
+IBMPlexMono_400Regular
+IBMPlexMono_700Bold
+EBGaramond_500Medium
+EBGaramond_500Medium_Italic

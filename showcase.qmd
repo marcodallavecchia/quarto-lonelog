@@ -1,0 +1,522 @@
+---
+title: "The Lantern of Vell"
+subtitle: "A Lonelog showcase: every notation, every add-on"
+ruleset: Knave 2e (with borrowed bits)
+genre: Gothic fantasy
+player: Showcase
+pcs:
+  - [PC:Wren]
+  - [PC:Mira]
+start_date: 2026-12-28
+last_update: 2026-12-28
+tools: d20, d6, d100, a deck of cards, a tarot deck
+themes: drowned cities, debts, light against dark
+tone: grim but hopeful
+notes: Fictional log written to exercise every feature of the extension.
+filters:
+  - lonelog
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    theme:
+      light: [flatly]
+      dark: [darkly]
+  typst:
+    font-paths: [_extensions/lonelog/fonts]
+    toc: true
+    papersize: a4
+    margin: {x: 2.2cm, y: 2.2cm}
+lonelog:
+  index: true
+  map: true
+  theme: none
+---
+
+```lonelog
+tbl: Oracle (d6)
+  1: No, and
+  2: No
+  3: No, but
+  4: Yes, but
+  5: Yes
+  6: Yes, and
+
+tbl: Weather [Fog, Drizzle, Gale, Clear]
+tbl: Street Folk (d6) [Lamplighter, Fishwife, Debt Collector, Beggar, Priest, Smuggler]
+```
+
+## Session 1
+
+*Date: 2026-12-28 | Duration: 2h | Scenes: S1-S5*
+
+**Recap:** Wren, the last lamplighter of Saltmere, owes the Tidewardens a debt she cannot pay. A smuggler offers to clear it, if she brings back the Lantern of Vell from the drowned crypt.
+
+**Goals:** Find a way into the crypt. Learn who else wants the Lantern.
+
+```lonelog
+[PC:Wren
+  | trait: stubborn, soft-hearted
+  | stat: STR +1, DEX +2, WIS +1
+  | HP 6
+  | XP 0
+]
+[PC:Wren|Supply d8]
+[Thread:Clear the debt to the Tidewardens|Open]
+[Thread:Find the Lantern of Vell|Open]
+[Clock:Tidewardens collect 1/6]
+[Track:Map of the crypt 0/4]
+[Timer:Spring tide 5]
+```
+
+### S1 [L:Saltmere Docks|foggy|rotting] *Saltmere docks, an hour before dawn*
+
+```lonelog
+tbl: Weather -> Fog
+@ Wren lights the last lamp on the pier and waits for the smuggler
+? Does the smuggler come alone? (Likely)
+d: d100=31 vs 65 -> Yes
+=> A hooded figure steps out of the fog. [N:Ossian Crane|smuggler|nervous|status:alive]
+
+N (Ossian Crane): "You're the lamplighter. Good. The Tidewardens told me you'd be desperate."
+PC (Wren, dry): "They tell everyone that."
+N (Ossian Crane): [glances over his shoulder] "The Lantern is under the old chapel. Bring it to me and your debt sinks with it."
+PC: "And if I don't?"
+
+d: Read his intent WIS +[practised liar] -[the fog] d20+1=14 vs 12 -> Success
+=> He is scared of someone else, not of her. [N:Ossian Crane|+afraid of the Bellringer]
+? Seen? -> Nb (3)
+=> Nobody saw the meeting, but a gull takes off from the chapel roof.
+(note: the gull is a hook for later)
+(reminder: decide who the Bellringer is)
+(house rule: a usage die steps down on 1-2, not only on 1)
+```
+
+### S2 *The Tidewardens' counting house*
+
+```lonelog
+S2 @Slip past the clerk d:4<5 ->F => the clerk looks up [Clock:Tidewardens collect+1] ?Recognised? ->Ya (5) => he knows her name and smiles
+@ Ask about the chapel
+tbl: Street Folk d6=3 -> Debt Collector
+=> [N:Greta Holm|debt collector|status:alive|knows the chapel]
+N (Greta Holm): "The chapel's been under water for forty years. Nobody goes there."
+=> She is lying: her boots are wet with salt water.
+[N:Greta Holm|honest>lying]
+d: d20=8 ≤ 12 -> Success
+d: 5≥4 -> S
+d: 2<4 -> F
+d: 5 vs TN 4 -> Success
+-> No, but... (d6=3)
+```
+
+### S2a *Flashback: the night the chapel drowned, forty years ago*
+
+```lonelog
+@(Old Vell) Carries the Lantern down into the crypt as the sea breaks the dyke
+=> The doors seal behind him. [E:The Drowning of the Chapel]
+[E:Ritual of Sealing 2/4]
+```
+
+### S3.1 *Day 1: the tide tables*
+
+```lonelog
+@ Study the tide tables in the lamplighters' hall
+d: Research INT d20+0=15 vs 11 -> Success
+=> [Track:Map of the crypt+1] [Timer:Spring tide-1]
+```
+
+### S3.2 *Day 2: the chapel roof*
+
+```lonelog
+@ Climb the chapel roof at low tide
+d: Climb DEX 2d20kh1+2=17 vs 12 -> Success
+=> A broken rose window opens onto dark water below. [Track:Map of the crypt+1]
+(retcon: forgot the -1 for wet stone, still a Success)
+```
+
+### T1-S4 *Wren at the lamplighters' hall* @(Wren)
+
+```lonelog
+@ Pack for the crypt
+=> [Inv:Lamp Oil|×3] [Inv:Rope|×1|50ft] [Inv:Lockpicks|unique] [Inv:Tarnished Key|×1]
+=> [Wealth:Wren|Gold 12|Silver 30]
+[Wealth:Wren|Gold-4]
+[Wealth:Wren|Silver 30→22]
+```
+
+### T2-S4 *Mira in the bell tower, same time* @(Mira)
+
+```lonelog
+[PC:Mira|trait:sharp-eyed, reckless|HP 5|class:Bell-keeper]
+@ Watch the harbour from the bell tower
+? Does she see Ossian meet anyone? (50/50)
+d: d%=47 vs 50 -> Yes
+=> Ossian hands a purse to a tall figure in a bell-shaped hood. [N:The Bellringer|hooded|status:unknown|HP 8]
+```
+
+### S5 *The chapel steps* (note: storylines T1 and T2 merge)
+
+```lonelog
+PC (Mira): "That smuggler is selling you to the Bellringer."
+PC (Wren): "Then we get there first."
+@(Mira > Wren) Mira steadies the rope as Wren lowers herself into the water
+d(Mira > Wren): Climb assist 1d20+2=14 vs 10 -> Success
+@(Wren+Mira) Force the swollen crypt door
+d: STR 2d20=15,8 keep highest=15 vs 13 -> Success
+=> The door groans open onto a flooded stair. [Track:Map of the crypt+1]
+
+\---
+Here lies the light of Saltmere.
+Whoever lifts it carries the sea.
+---\
+
+[Thread:Find the Lantern of Vell|Open>In the crypt]
+```
+
+--- End of Session 1 ---
+
+## Session 2
+
+```lonelog
+=== Session 2 ===
+[Date]      2026-12-29
+[Duration]  3h
+[Mood]      tense
+[Recap]     Wren and Mira entered the drowned crypt beneath the chapel.
+```
+
+### S1 [R:1|status:active] *The flooded stair*
+
+```lonelog
+[Timer:Torch 6]
+[R:1|status:active|flooded stair|exits:N R2, D R5]
+@ Wade down the stair, lamp held high
+d: Wandering d6=5 -> No
+[Timer:Torch-1]
+=> [R:1|status:cleared]
+[R:2|status:unexplored|sounds of water|exits:S R1, E R3, W R4]
+```
+
+### S2 [R:2|status:active] *The ossuary*
+
+```lonelog
+[R:2|status:active|ossuary|exits:S R1, E R3, W R4]
+? Is there something alive in here? (Unlikely)
+d: draw // Mythic Fate=Exceptional Yes -> Yes, and...
+=> Three drowned dead rise from the bone piles, and the water churns.
+
+[COMBAT]
+[F:Drowned|×3|HP 4 each|pos:Close|slow]
+[PC:Wren|HP 6|pos:Engaged]
+[PC:Mira|HP 5|pos:Medium]
+
+Rd1 (init: Mira 15, Drowned 12, Wren 9)
+@(Mira) Hurls her bell-hammer at the nearest drowned
+d(Mira): +[high ground] d20+1=17 vs AC 11 -> Hit
+d: Damage 1d6=5 -> [F:Drowned|×2]
+@(Drowned) Claw at Wren [Medium>Close]
+d: 1d20+1=14 vs 13 -> Hit
+=> [PC:Wren|HP-3|status:soaked]
+@ Wren swings her lamp pole
+d: -[soaked] d20+2=9 vs AC 11 -> Miss
+
+Rd2 Roster: [PC:Wren|HP 3] [PC:Mira|HP 5] [F:Drowned|×2|HP 4 each]
+Rd3 @ Slash d:17≥11 ->Hit => [F:Drowned|×1] @(Drowned) d:9<12 ->Miss
+@Slash Drowned d:16≥11 ->Hit d:Damage 1d6=4 =>[F:Drowned|×0|dead]
+! The ceiling begins to crack under the weight of the water
+d: Goblin-style save Mira 12<14 -> Fail
+=> [PC:Mira|HP-2|bruised]
+[/COMBAT]
+
+=> The last drowned slumps into the water. The ossuary is quiet again.
+[R:2|status:cleared, looted]
+tbl: Crypt Loot d100=67 -> A bone amulet
+=> [Inv:Bone Amulet|warm to the touch]
+```
+
+### S3 *The sunken library*
+
+```lonelog
+[R:3|status:active|sunken library|level:1|exits:W R2, E R6 secret, U R7]
+@ Search the shelves for the crypt plan
+tbl: NPC (custom)
+  Role: d6=3 -> Archivist
+  Trait: d6=5 -> Secretive
+  Want: d6=1 -> Escape
+=> [N:The Archivist|ghost|secretive|wants to leave the crypt]
+tbl: Spirit Mood [Sullen, Curious, Hostile]
+tbl: Spirit Mood -> Curious
+tbl: Book -> A drowned psalter / A map / A ledger
+gen: Ledger entry d100=42 -> Ossian Crane, paid in full
+tbl: SWN NPC d8=3,d10=7 -> Gruff / Pilot
+tbl: Shelf Contents (d4)
+  1: Rotten pulp
+  2: Hymnals
+  3-4: Maps of the lower crypt
+tbl: Shelf Contents d4=3 -> Maps of the lower crypt
+=> [Track:Map of the crypt 4/4]
+[R:3|exits:+E R6 secret]
+! A tripwire runs under the last shelf; Wren steps over it and marks it
+=> [R:3|status:+trapped]
+
+d: Investigate +[Be kind to others, Naive] 2d6=8 -> Mixed
+d: Stealth +[cover] -[injured] d6=3 vs TN 4 -> Fail
+d: Hack the terminal (spend 1 Gear) -> Success
+d: Investigate 2d6 [Naive] = 8 -> Mixed
+```
+
+### S4 *The archivist's wager*
+
+```lonelog
+N (The Archivist): "Play me for the way down, lamplighter. Cards never drowned."
+[Deck:Main|×52]
+tbl: draw=Qs -> A dark omen
+[Deck:Main|×-1|out:+Qs]
+d: draw=Qh vs red -> Yes
+d: draw=M17 -> Yes
+tbl: draw=M12r -> The obstacle is myself.
+tbl: draw=M16r // The Tower reversed
+tbl: draw // Ironsworn Oracle=Darkness and Shadow
+tbl: Crow=The Lantern -> Safe passage
+tbl: Past=5s, Present=Ks, Future=ACu
+tbl: Celtic Past=7Wa, Celtic Present=M12, Celtic Future=3Cu
+tbl: Situation=PgSwr, Action=KnPe, Outcome=Jkr
+[PC:Wren|hand:Ah, Kd, 7c]
+[PC:Wren|hand:+Qs]
+[PC:Wren|hand:-Ah]
+[Deck:Main|×52|out:none]
+=> The archivist laughs and points east. [N:The Archivist|curious>helpful]
+```
+
+### S5 *Every die in the crypt*
+
+```lonelog
+(note: Wren's dice bag spills on the altar; every roll below is a notation sample)
+d: Strike 2d6+2[4, 3]=9 -> Hit
+d: Strike +[flanking] -[wounded] 2d6+2[4, 3]=9 -> Hit
+d: Ability 4d6dl1[6, 4d, 5, 3]=15 -> STR 15
+d: Ability score 4d6dl1=15
+d: 4d6dl1=11 // Strength
+d: 4d6dh1=7
+d: 4d6d1=12
+d: 4d6kh3=13
+d: Persuade 2d20kh1+4=16 vs DC 15 -> Success
+d: Hinder 2d20kl1=6 vs 10 -> Fail
+d: Luck 2d20k1=18
+d: Oracle d%=34
+d: Fate 4dF=1
+d: Overcome 4dF=+1 (++0-) +3=4 vs 2 -> Success
+d: Overcome 4dF+2=3 -> Success with Style
+d: Damage 2d6! =13
+d: Boom 2d6!>4 =17
+d: Spray 4d10!<=3 =28
+d: Blast d6!! =9
+d: Wild 2d6!<>4 =10
+d: Attack 5d10>=7 =3 -> Hit
+d: Sixes 10d6=6 =2 -> Two hits
+d: Dodge 4d10>7 =1 -> Barely
+d: Hold 4d6>4f<3 =1 -> One net success
+d: Fighting {d8!, d6!}kh1 =12 -> Hit
+d: {4d6, 2d8}k2=11 -> ok
+d: 4d6dl1 // STR=14, 4d6dl1 // DEX=11
+d: Prowl 4d6=6,6,4,2 -> Critical (two 6s)
+d: Face Danger d6+2=6 vs 4,8 -> Weak Hit
+d: d100=83 vs 25 (CF 5) -> No
+d: Attack 2d20=15,8 keep highest=15 vs AC 12 -> Hit
+d: STR d20=12 vs sailor d20=15 -> Fail
+d: Athletics (Wren d20+2=15 vs Bellringer d20+4=12) -> Wren wins
+d: Supply d8=2 -> Step down!
+=> [PC:Wren|Supply d8→d6] [R:3|status:-active, +cleared]
+```
+
+### S6 [R:6|status:active] *The Lantern vault*
+
+```lonelog
+[R:6|status:active|lantern vault|exits:W R3 secret, D R8 locked]
+@ Lift the Lantern of Vell from its niche
+d: WIS save d20+1=19 vs 15 -> Success
+=> Light floods the vault. [Inv:Lantern of Vell|×1|unique|glows]
+[Inv:Lamp Oil|×3→2]
+[Inv:Lamp Oil|×-1]
+[Inv:Lamp Oil|×+2]
+[Inv:Rope|×1|50ft|frayed]
+[Inv:Rope|-frayed|knotted]
+[Inv:Bone Amulet|charges 2/3]
+[Inv:Bone Amulet|charges-1]
+[Inv:Spare Wicks|×6|where:lamplighters' hall]
+[Inv:Spare Wicks|where:crypt stair]
+[Inv:Oil Flask|depleted]
+[#Inv:Bone Amulet]
+[Thread:Find the Lantern of Vell|In the crypt>Closed]
+[Clock:Tidewardens collect 4/6]
+[R:6|status:cleared]
+[R:7|status:unexplored|bell shaft]
+[R:8|status:locked|level:2|sealed reliquary|exits:U R6]
+[R:5|status:unexplored|level:2|cistern|exits:U R1]
+```
+
+### S7 [R:8|status:active] *Down to the sealed reliquary*
+
+```lonelog
+@ Try the tarnished key on the lower door and take the stair down
+d: d6=5 -> The lock gives [Inv:Tarnished Key|×0]
+[R:8|status:active|dust-choked|exits:U R6]
+? Is the relic still here?
+-> No, and... a fresh trail in the dust leads back up
+=> Someone got here first. [Thread:The emptied reliquary|Open]
+[R:8|status:cleared]
+@ Climb back to the vault
+[R:6|status:active]
+```
+
+::: {.lonelog-map}
+:::
+
+```lonelog
+[DUNGEON STATUS]
+[R:1|status:cleared|flooded stair]
+[R:2|status:cleared, looted|ossuary]
+[R:3|status:cleared, trapped|sunken library]
+[R:6|status:cleared|lantern vault]
+[/DUNGEON STATUS]
+
+--- DUNGEON STATUS ---
+R7: unexplored (bell shaft)
+R8: cleared (sealed reliquary)
+--- END STATUS ---
+
+[RESOURCES]
+[PC:Wren|HP 3/6|Supply d6]
+[Wealth:Wren|Gold 8|Silver 22]
+[Inv:Lantern of Vell|×1|unique]
+[Inv:Lamp Oil|×3]
+[/RESOURCES]
+```
+
+## Interlude: Three days, the coast road
+
+```lonelog
+--- COMBAT ---
+Rd1 @ Wren shoves a highwayman off the cart d:15≥12 ->Hit => [F:Highwayman|fled]
+--- END COMBAT ---
+[Advance:Wren|Lamplighter 2|+Steady hands]
+[PC:Wren|XP+300|HP 8/8]
+[PC:Wren|status:soaked>dry]
+[OOC: Break | 15 mins]
+(break: tea)
+(safety: Fade to Black | skipped the highwayman's fate)
+```
+
+## Session 3
+
+*Date: 2026-12-30 | Duration: 2h30 | Scenes: S1-S3*
+
+**Recap:** The Lantern is out of the crypt. The Bellringer wants it, Ossian has disappeared, and the Tidewardens are coming to collect.
+
+**Goals:** Decide who gets the Lantern. Survive the bell tower.
+
+```lonelog
+[Party:Lamplighters|Gold 20|Rations 6|Cart:intact]
+[Party:Lamplighters|Gold-5]
+[Party:Lamplighters|Cart:intact>damaged]
+[Faction:Tidewardens|tier:2|standing:hostile]
+[Faction:Bell Choir|tier:1|standing:unknown]
+[Goal:Pay off the debt|Active]
+[Quest:The Lantern of Vell|Main]
+[Loot: Silver Psalter | unassigned]
+```
+
+### S1 *The bell tower, at dusk* [BATTLE]
+
+```lonelog
+[Scenario:Storm the Bell Tower
+  | goal: Hold the tower until the tide turns
+  | turns 3
+  | rule: Night fight, shooting -1
+]
+[Force:Lamplighters' Watch|leader:Wren|units 2|goal:Hold the tower]
+[Force:Bell Choir|leader:The Bellringer|units 2|goal:Take the Lantern]
+[Unit:Lamp Wardens|×8|Morale 8|formation:Line|status:Fresh]
+[Unit:Choir Zealots|×10|Morale 7|pos:at the gate|status:Fresh]
+[Unit:Bell Engine|Armor CT22/RT18/LT18|Heat 0|status:Fresh]
+
+Tn1 Move:
+@(Choir Zealots) Charge the Lamp Wardens' line
+d: Charge 2d6+2=11 vs TN 9 -> Hit
+=> [Unit:Lamp Wardens|×6|status:Wavering]
+Tn1 Morale:
+d: Morale Lamp Wardens 2d6=7 vs Morale 8 -> Steady
+=> [Unit:Lamp Wardens|status:Steady]
+
+Tn2 Shoot:
+@ Wren turns the Lantern's beam on the Bell Engine
+d: Gunnery 2d6=9 vs TN 7 -> Hit
+tbl: Location 2d6=7 -> CT
+=> 20 damage. [Unit:Bell Engine|Armor CT22>2/RT18/LT18|Heat+7|status:shutdown risk]
+! Reinforcements arrive on the east road
+
+Tn3 Combat:
+@(Mira) Duels the Bellringer on the stair
+[COMBAT]
+Rd1 @(Mira) Strikes d:18≥14 ->Hit => [N:The Bellringer|HP-4|wounded]
+@(The Bellringer) Flees up the bell shaft [Close>Far]
+=> [N:The Bellringer|fled]
+[/COMBAT]
+=> [Unit:Choir Zealots|×4|status:Routed] [Unit:Bell Engine|Armor CT0|destroyed]
+[/BATTLE]
+
+=> Victory: the tower holds, the choir scatters, the Lantern stays lit.
+[Thread:Clear the debt to the Tidewardens|Open>Abandoned]
+[Faction:Tidewardens|standing:hostile>wary]
+[Loot: -Silver Psalter]
+[PC:Mira|+Silver Psalter]
+```
+
+### S2 *A campaign of light*
+
+```lonelog
+[CAMPAIGN]
+[N:Captain Ossian Crane|missing|owes Wren]
+[N:Ossian Crane|status:missing]
+[Unit:Lamp Wardens|×6|Exp 1|status:Rallied]
+[Wealth:Lamplighters|Gold 50]
+tbl: Income 2d6=9 -> 9 gold
+[/CAMPAIGN]
+(question: does the Bell Choir come back next season?)
+(source: Saltmere tide tables, house-made)
+(reflection: the debt thread ended as a moral choice, not a payment)
+(interp: the Archivist's "carry the sea" means the Lantern holds the flood back)
+(todo: name the Bellringer)
+```
+
+### S3 *What the Lantern holds back*
+
+```lonelog
+? Does the sea rise when the Lantern leaves Saltmere?
+-> Yes
+=> Wren chooses to stay and keep it lit. [Thread:Keep Saltmere lit|Open]
+[Clock:Tidewardens collect 6/6]
+[Clock:Tidewardens collect|Closed]
+[Timer:Spring tide 0]
+[N:Greta Holm|dead]
+[#N:Ossian Crane]
+[#L:Saltmere Docks]
+[#Thread:Keep Saltmere lit]
+[#Clock:Tidewardens collect]
+[PC:Wren|XP+200]
+```
+
+### End of Session 3
+
+## Campaign index
+
+::: {.lonelog-index}
+:::
+
+::: {.lonelog-map all="true"}
+:::
+
+### Dice and tables
+
+::: {.lonelog-stats}
+:::
