@@ -3,5 +3,5 @@ index.qmd
 showcase.qmd
 README.md
 LICENSE
-.gitlab-ci.yml
+.github
 .gitignore

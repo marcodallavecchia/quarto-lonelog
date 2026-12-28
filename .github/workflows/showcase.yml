@@ -1,0 +1,50 @@
+name: Publish showcase
+
+# Renders showcase.qmd to HTML and PDF and publishes both on GitHub Pages.
+# The page is served at https://<user>.github.io/<repo>/ and the PDF at .../showcase.pdf
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.10
+
+      - name: Render showcase (HTML + PDF)
+        run: |
+          quarto render showcase.qmd --output-dir _site
+          # Serve the showcase at the site root as well
+          cp _site/showcase.html _site/index.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
