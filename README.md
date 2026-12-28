@@ -6,39 +6,34 @@ Write your log as you always do, in a fenced block or as plain Lonelog text in t
 
 See the Demo Showcase in [HTML format](https://marcodallavecchia.github.io/quarto-lonelog/) or [PDF format](https://marcodallavecchia.github.io/quarto-lonelog/showcase.pdf).
 
-## Install
+## Getting Started
 ### Install Quarto
 
 Follow [Quarto official documentation](https://quarto.org/docs/get-started/).
 
 ### Start from this template
 
+Use this command, and follow Quarto prompts.
+
 ```bash
 quarto use template marcodallavecchia/quarto-lonelog
 ```
 
-### Add to an existing Quarto project
+### Or add to an existing Quarto project
+
+In existing Quarto project, add the extension:
+
 ```bash
 quarto add marcodallavecchia/quarto-lonelog
 ```
 
-To start a new playthrough from an empty log (front matter, an oracle table and a first session and scene ready to fill in), run this in an empty folder instead:
+### Or use local template
+
+Or manually create a template with a local copy of the extension.
 
 ```bash
 git clone https://github.com/marcodallavecchia/quarto-lonelog.git /path/to/lonelog 
 quarto use template /path/to/lonelog
-```
-
-It installs the extension and creates `my-adventure.qmd` from `template.qmd`.
-
-Or add it by hand to your document:
-
-```yaml
----
-title: My Campaign
-filters: [lonelog]
-format: { html: default, typst: default }
----
 ```
 
 PDF output uses Typst (only fonts bundled with Typst are used by default, so there are no font warnings; set `lonelog: {sans-font: Arial, mono-font: Menlo}` to use your own), which ships with Quarto, so there is nothing else to install (no LaTeX, no TinyTeX). Use `format: typst`; the older `format: pdf` (LaTeX) is not supported and the filter will say so. Requires Quarto 1.7 or newer; tested on 1.11.
@@ -203,19 +198,20 @@ format:
 
 If you render offline, a theme that pulls a Google web font (flatly, for example) can make the embedded stylesheet invalid; use a theme that does not import web fonts in that case.
 
-## Other formats
-
-Other formats (docx, gfm, LaTeX `pdf`, ...) keep your original code block, so nothing is lost.
-
 ## Layout
 
 ```
 _extensions/lonelog/   filter, parser, HTML and Typst renderers, CSS, JS, Typst library (lonelog.typ)
 template.qmd           empty starting log for `quarto use template`
-index.qmd              a real campaign log rendered with the extension
 showcase.qmd           a short fictional log that exercises every feature
 ```
 
 ## Credits and license
 
 Code: MIT (see LICENSE). The Lonelog notation is by Roberto Bisceglie and its documentation is CC BY-SA; this project is an independent renderer and not affiliated with it.
+
+### Author
+Marco Dalla Vecchia
+
+### Disclaimer
+Parts of this codebase were drafted or refactored with assistance from Claude Code Opus 5.5 was used. All changes were reviewed, tested, and approved by the author, who retain responsibility for the final code.
