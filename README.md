@@ -4,6 +4,8 @@ A Quarto filter extension that turns [Lonelog](https://lonelog.org) solo-RPG ses
 
 Write your log as you always do, in a fenced block or as plain Lonelog text in the document, and the extension recognises the notation and renders it.
 
+See the Demo Showcase in [HTML format](https://marcodallavecchia.github.io/quarto-lonelog/) or [PDF format](https://marcodallavecchia.github.io/quarto-lonelog/showcase.pdf).
+
 ## Install
 ### Install Quarto
 
