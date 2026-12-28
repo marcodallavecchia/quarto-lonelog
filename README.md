@@ -5,9 +5,19 @@ A Quarto filter extension that turns [Lonelog](https://lonelog.org) solo-RPG ses
 Write your log as you always do, in a fenced block or as plain Lonelog text in the document, and the extension recognises the notation and renders it.
 
 ## Install
+### Install Quarto
+
+Follow [Quarto official documentation](https://quarto.org/docs/get-started/).
+
+### Start from this template
 
 ```bash
-quarto add marcodallavecchia/quarto-lonelog     # or copy _extensions/lonelog into your project
+quarto use template marcodallavecchia/quarto-lonelog
+```
+
+### Add to an existing Quarto project
+```bash
+quarto add marcodallavecchia/quarto-lonelog
 ```
 
 To start a new playthrough from an empty log (front matter, an oracle table and a first session and scene ready to fill in), run this in an empty folder instead:
