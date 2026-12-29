@@ -36,6 +36,14 @@ git clone https://github.com/marcodallavecchia/quarto-lonelog.git /path/to/lonel
 quarto use template /path/to/lonelog
 ```
 
+### Update to the latest version
+
+From the root of a project that uses the extension (each project has its own copy, so update each one):
+
+```bash
+quarto update extension marcodallavecchia/quarto-lonelog
+```
+
 PDF output uses Typst (only fonts bundled with Typst are used by default, so there are no font warnings; set `lonelog: {sans-font: Arial, mono-font: Menlo}` to use your own), which ships with Quarto, so there is nothing else to install (no LaTeX, no TinyTeX). Use `format: typst`; the older `format: pdf` (LaTeX) is not supported and the filter will say so. Requires Quarto 1.7 or newer; tested on 1.11.
 
 ## What gets rendered
@@ -206,6 +214,22 @@ template.qmd           empty starting log for `quarto use template`
 showcase.qmd           a short fictional log that exercises every feature
 ```
 
+## Versioning
+
+The version is set in `_extensions/lonelog/_extension.yml`, and every change is listed in [CHANGELOG.md](CHANGELOG.md).
+
+The extension follows [Semantic Versioning](https://semver.org/). Since what you depend on is how your log renders, versions are bumped like this:
+
+- **Patch** (0.1.0 → 0.1.1): bug fixes that do not change the output for logs that already rendered correctly.
+- **Minor** (0.1.0 → 0.2.0): new notation support, new options or themes, or changes to what the stats count or the log checks warn about. While the version is 0.x, changes that can alter how existing logs render also go in a minor release, and the changelog says so.
+- **Major** (from 1.0.0 on): removing or renaming an option, or changing how existing valid logs render.
+
+To see which version a project uses, look at `version:` in its `_extensions/lonelog/_extension.yml`.
+
+## Contributing
+
+Bug reports, notation that renders wrongly and pull requests are welcome on [GitHub](https://github.com/marcodallavecchia/quarto-lonelog). New ideas or feature suggestions are also welcome via [New Issues](https://github.com/marcodallavecchia/quarto-lonelog/issues/new/).
+
 ## Credits and license
 
 Code: MIT (see LICENSE). The Lonelog notation is by Roberto Bisceglie and its documentation is CC BY-SA; this project is an independent renderer and not affiliated with it.
@@ -214,4 +238,4 @@ Code: MIT (see LICENSE). The Lonelog notation is by Roberto Bisceglie and its do
 Marco Dalla Vecchia
 
 ### Disclaimer
-Parts of this codebase were drafted or refactored with assistance from Claude Code Opus 5.5 was used. All changes were reviewed, tested, and approved by the author, who retain responsibility for the final code.
+Parts of this codebase were drafted or refactored with assistance from Claude Code (Opus 5.5). All changes were reviewed, tested, and approved by the author, who retains responsibility for the final code.
