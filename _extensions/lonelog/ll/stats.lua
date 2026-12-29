@@ -205,7 +205,7 @@ local function roll_rec(ctx, P, kind, label, dice, outcome, row, extra)
   local sp = S.split(label, ctx.store)
   local rec = { k = kind, raw = label and U.trim(label) or nil, label = sp.label ~= '' and sp.label or nil, g = sp.key ~= '' and sp.key or nil,
     who = sp.who, edge = sp.edge, note = sp.note, expr = dice and dice.expr, dice = S.dice(dice),
-    out = outcome, tone = outcome and P.tone(outcome) or nil }
+    out = outcome, tone = kind == 'r' and outcome and P.tone(outcome) or nil }   -- tables give content, not verdicts
   for k, v in pairs(extra or {}) do rec[k] = v end
   add(ctx, rec, row)
   edge_check(ctx, rec, (kind == 't' and 'tbl: ' or 'd: ') .. (label or ''))
@@ -281,6 +281,9 @@ local function lev(a, b, cap)
 end
 local function close(a, b)
   if #a < 5 or #b < 5 or a == b then return false end
+  -- "Guard 1" / "Guard 2", "Goblin A" / "Goblin B": numbered individuals, not misspellings
+  local na, nb = a:match('^(.-)%s*#?%d+$') or a:match('^(.-)%s+%a$'), b:match('^(.-)%s*#?%d+$') or b:match('^(.-)%s+%a$')
+  if na and nb and na == nb then return false end
   -- two edits only for long names of about the same length ("Male name" is not "Female name")
   local cap = (#a >= 9 and math.abs(#a - #b) <= 1) and 2 or 1
   return lev(a, b, cap) <= cap

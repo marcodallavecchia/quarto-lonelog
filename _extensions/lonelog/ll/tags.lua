@@ -86,6 +86,9 @@ function T.classify_value(raw)
     if l1 and to:match('^%-?[%d%.]+$') then return { k = 'stat', label = l1, op = 'change', from = tonumber(a), v = tonumber(to), raw = s } end
     local d1, da = from:match('^(%a[%w ]-)%s+(d%d+)$')
     if d1 and (to:match('^d%d+$') or to:lower() == 'depleted') then return { k = 'die', label = d1, v = to, from = da, raw = s } end
+    local g1, ga = from:match('^(%u%a?)(%d+)$')                      -- Lv4>Lv5  Ld8>7
+    local gb = g1 and (to:match('^' .. g1 .. '(%d+)$') or to:match('^(%d+)$'))
+    if gb then return { k = 'stat', label = g1, op = 'change', from = tonumber(ga), v = tonumber(gb), raw = s } end
     return { k = 'repl', from = from, to = to, raw = s }
   end
   -- delta: HP-2  Gold+15  charges-1 (sign touches the label), or "Gold -5"
@@ -105,6 +108,7 @@ function T.classify_value(raw)
     local v = tonumber(((cur or sv):gsub('^%+', '')))
     if v then return { k = 'stat', label = sl, op = 'set', v = v, max = tonumber(mx), raw = s, each = each } end
   end
+  -- glued stats: WS4 / Ld8, and their changes Lv4>Lv5 (handled above)
   local cl, cn = s:match('^(%u%a?)(%d+)$')          -- WS4 / Ld8
   if cl then return { k = 'stat', label = cl, op = 'set', v = tonumber(cn), raw = s } end
   local rm = s:match('^%-%s*(%D.*)$')
@@ -136,6 +140,27 @@ local function split_counter(ty, namepart)
   return namepart
 end
 
+-- Tag forms deprecated in v1.7 that readers must still understand (core §E.3). Returns the name.
+local ROOM_STATUS = { unexplored = 1, active = 1, explored = 1, cleared = 1, looted = 1, locked = 1, trapped = 1, collapsed = 1, safe = 1 }
+local function legacy_forms(ty, name, vals)
+  local base, n = name:match('^(.-%S)%s*×%s*(%d+)$')                 -- [N:Bandits×6] = [N:Bandits|×6]
+  if base then
+    table.insert(vals, 1, T.classify_value('×' .. n))
+    return base
+  end
+  if ty == 'Wealth' then                                             -- [Wealth:Gold 45], [Wealth:Gold+15]: no owner,
+    local cur, sign, amount = name:match('^(%a[%a ]-)%s*([%+%-]?)(%d+)$')   -- so the currency is the element
+    if cur then
+      table.insert(vals, 1, T.classify_value('×' .. sign .. amount))
+      return cur
+    end
+  elseif ty == 'R' and vals[1] and vals[1].k == 'plain' and ROOM_STATUS[vals[1].v:lower()] then
+    for _, v in ipairs(vals) do if v.k == 'cat' and v.cat:lower() == 'status' then return name end end
+    vals[1] = T.classify_value('status:' .. vals[1].v)               -- [R:3|cleared|library] = [R:3|status:cleared|library]
+  end
+  return name
+end
+
 function T.parse_tag(raw)
   local body = raw:match('^%[(.*)%]$')
   if not body then return nil end
@@ -153,6 +178,20 @@ function T.parse_tag(raw)
     vals = { T.classify_value('-unassigned'), T.classify_value('claimed') }
   end
   for i = 2, #parts do vals[#vals + 1] = T.classify_value(parts[i]) end
+  if not ref then name = legacy_forms(ty, name, vals) end
+  -- a category repeated within one tag is one list: "rule:Night fight|rule:Reinforcements"
+  local cats, merged = {}, {}
+  for _, v in ipairs(vals) do
+    local first = v.k == 'cat' and cats[v.cat:lower()]
+    if first and not v.cleared then
+      for _, it in ipairs(v.items) do first.items[#first.items + 1] = it end
+      first.raw, first.cleared = first.raw .. ' | ' .. v.raw, false
+    else
+      if v.k == 'cat' then cats[v.cat:lower()] = v end
+      merged[#merged + 1] = v
+    end
+  end
+  vals = merged
   return { type = ty, name = name, ref = ref, vals = vals, counter = counter, raw = raw }
 end
 
@@ -194,9 +233,16 @@ end
 
 -- `sib` is the same character's other sheet ([PC:Wren] <-> [Wealth:Wren]): their shared stats stay in sync,
 -- and a delta with no known base may start from the value kept there.
+local THREADLIKE = { Thread = true, Quest = true, Goal = true }
+local THREAD_STATE = { open = 1, closed = 1, abandoned = 1, resolved = 1, completed = 1, complete = 1, done = 1, failed = 1 }
 local function apply_value(e, v, sib)
   local k = v.k
-  if k == 'plain' then list_add(e.plain, v.v)
+  if k == 'plain' then
+    -- a thread holds one state: restating it (deprecated, core §E.3) replaces the earlier one
+    if THREADLIKE[e.type] and THREAD_STATE[v.v:lower()] then
+      for i = #e.plain, 1, -1 do if THREAD_STATE[e.plain[i]:lower()] then table.remove(e.plain, i) end end
+    end
+    list_add(e.plain, v.v)
   elseif k == 'rm' then
     list_remove(e.plain, v.v)
     for _, c in ipairs(e.catorder) do list_remove(e.cats[c], v.v) end
@@ -255,6 +301,14 @@ local VISIT = { active = true, explored = true, cleared = true }
 -- Apply a parsed tag; returns (elem, snapshot id). summary: the tag restates state (a DUNGEON
 -- STATUS or RESOURCES block), so a room status there is not a visit.
 function Store:apply(tag, where, summary)
+  -- [Inv:Torch-1] = [Inv:Torch|×-1] (deprecated, core §E.3), when Torch is known and "Torch-1" is not
+  if tag.type == 'Inv' and not tag.ref and not self:get('Inv', tag.name) then
+    local base, sign, n = tag.name:match('^(.-%S)%s*([%+%-])(%d+)$')
+    if base and self:get('Inv', base) then
+      tag.name = base
+      table.insert(tag.vals, 1, T.classify_value('×' .. sign .. n))
+    end
+  end
   local ty, name = tag.type, tag.name
   local key = key_of(ty, name)
   local e = self.elems[key]
@@ -279,6 +333,9 @@ function Store:apply(tag, where, summary)
     local cc = tag.counter
     if cc and cc.op == 'set' and cc.max and cc.v > cc.max then
       self:warn(where, string.format('%s:%s is set to %d/%d, past its maximum', ty, name, cc.v, cc.max))
+    end
+    if cc and cc.op == 'delta' and not (e.counter and e.counter.v) then
+      self:warn(where, string.format('%s:%s changes by %+d, but it was never set', ty, name, cc.v))
     end
     if cc then
       local c = e.counter or {}
@@ -387,6 +444,7 @@ function T.status_of(ty, snap)
     for _, st in ipairs(snap.stats or {}) do
       if T.is_hp(st.label) and st.v and not st.rel and st.v <= 0 then return out('down') end
     end
+    if snap.count == 0 and ty ~= 'PC' then return out('defeated') end   -- [F:Goblins|×0]
     return out(sc[#sc] and sc[#sc]:lower() or 'active')
   elseif ty == 'R' then
     if sc[1] then return out(sc[1]:lower()) end
