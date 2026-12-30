@@ -4,6 +4,10 @@ All notable changes to this extension are recorded here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the extension uses [Semantic Versioning](https://semver.org/) (see [Versioning](README.md#versioning) in the README). Each release states the Lonelog notation version it supports.
 
+## Unreleased
+
+- The `noir` theme has a dark version in HTML and follows the site's light/dark switch, like `fantasy`. Noir pages on a site in dark mode, which used to stay light, now render dark. The PDF is unchanged ([#2](https://github.com/marcodallavecchia/quarto-lonelog/issues/2)).
+
 ## 0.2.0 - 2026-12-30
 
 - Parse correctly all example from Lonelog 1.7, all included add-ons and deprecated forms

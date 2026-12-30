@@ -76,13 +76,13 @@ HTML extras:
 
 ## Themes
 
-Besides light and dark (which follow your Quarto theme), there are four built-in looks, for both HTML and Typst PDF. In HTML, `fantasy` follows the site's light/dark switch (parchment by day, candlelit vellum by night); `scifi` and `terminal` are always dark.
+Besides light and dark (which follow your Quarto theme), there are four built-in looks, for both HTML and Typst PDF. In HTML, `fantasy` follows the site's light/dark switch (parchment by day, candlelit vellum by night) and so does `noir` (black on newsprint, or pale type on black); `scifi` and `terminal` are always dark.
 
 | Theme | Look |
 |---|---|
 | `fantasy` | Illuminated manuscript: parchment, oxblood and gold, small caps, ornamental rules |
 | `scifi` | Dark console: navy glass, cyan and magenta neon, chamfered panels |
-| `noir` | Typewriter on newsprint, black and white with one red accent |
+| `noir` | Typewriter on newsprint, black and white with one red accent; light and dark |
 | `terminal` | Phosphor green on black, all monospace |
 
 ```yaml
