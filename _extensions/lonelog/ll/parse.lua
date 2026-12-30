@@ -21,9 +21,9 @@ local CODE_TONE = { ya = 'great', yx = 'great', na = 'worse', nx = 'worse', yb =
 local TONE_WORDS = {
   { 'great', { 'exceptional yes', '^yes,? and', 'critical hit', 'critical success', 'strong hit', '^strong', 'full success', '^crit' } },
   { 'worse', { 'exceptional no', '^no,? and', 'critical fail', 'fumble', 'critical miss', 'catastroph' } },
-  { 'mixed', { 'but', 'partial', 'mixed', 'weak hit', 'with a cost', 'complication', '7%-9', '7–9', 'step down', 'depleted' } },
-  { 'bad', { '^no', 'fail', 'miss', 'defeat', 'broken', '^lose', '^lost', '^dead' } },
-  { 'good', { '^yes', 'success', 'hit', 'steady', 'victory', '^win', 'rallied', '^strong' } },
+  { 'mixed', { '%f[%a]but%f[%A]', 'partial', 'mixed', 'weak hit', 'with a cost', 'complication', '7%-9', '7–9', 'step down', 'depleted' } },
+  { 'bad', { '^no%f[%A]', '^none%f[%A]', '^nothing%f[%A]', '^not%f[%A]', 'fail', '%f[%a]miss%f[%A]', '%f[%a]missed%f[%A]', '%f[%a]misses%f[%A]', 'defeat', 'broken', '^lose', '^lost', '^dead' } },
+  { 'good', { '^yes', 'success', '%f[%a]hits?%f[%A]', 'steady', 'victory', '^win', 'rallied', '^strong' } },
 }
 function P.tone(text)
   if not text then return nil end
@@ -58,12 +58,14 @@ local function extract_brackets(line)
     if j then
       local raw = line:sub(i, j)
       local inner, item = raw:sub(2, -2), nil
-      if T.is_tag(raw) then item = { kind = 'tag', raw = raw }
+      local last, before = buf[#buf], buf[#buf - 1]
+      local signed = (last == '+' or last == '-') and (before == nil or before:match('%s'))
+      -- "+[power: …]" is roll context with a category (core §4.1.9), unless the prefix is a real tag type
+      if T.is_tag(raw) and not (signed and not T.TYPES[inner:match('^#?([%a][%w_]*)')]) then item = { kind = 'tag', raw = raw }
       else
         local a, b = inner:match('^([%a ]+)%s*>%s*([%a ]+)$')
         item = a and { kind = 'move', from = U.trim(a), to = U.trim(b), raw = raw } or { kind = 'bracket', inner = inner, raw = raw }
-        local last, before = buf[#buf], buf[#buf - 1]
-        if (last == '+' or last == '-') and (before == nil or before:match('%s')) then
+        if signed then
           item = { kind = 'ctx', sign = last, inner = inner, raw = raw }
           buf[#buf] = nil
         end
@@ -95,8 +97,14 @@ local function join_logical(lines)
     local line, j, open = lines[i], i, bal(lines[i])
     while open > 0 and j < #lines and j - i < 14 do
       j = j + 1
-      line = line .. ' ' .. U.trim(lines[j])
-      open = open + bal(lines[j])
+      local nxt = U.trim(lines[j])
+      -- analog multi-line tag (core §4.1.8): "[PC:Jonah" / "trait: friendly | status: wounded" / "stat: HP 8]".
+      -- The first continuation line, and any that starts with "category:", begins a new value.
+      local sep = ' '
+      if line:match('^%s*%[#?%a[%w_]*%s*:') and not line:match('|%s*$') and not nxt:match('^[|%]]')
+        and (not line:find('|', 1, true) or nxt:match('^%a[%w_]*%s*:')) then sep = ' | ' end
+      line = line .. sep .. nxt
+      open = open + bal(nxt)
     end
     if open > 0 then line, j = lines[i], i end   -- unbalanced: leave alone
     out[#out + 1] = line
@@ -258,6 +266,9 @@ local function parse_scene_id(line)
     if ends_word(rest) then return { id = st .. '-S' .. num .. suf, kind = 'storyline', storyline = st }, U.trim(rest) end
     return nil
   end
+  -- "T1+T2-S7": storylines merge (deprecated in v1.7, core §E.3)
+  local mst, mnum, mrest = line:match('^(T%d+[%+T%d]*%+T%d+)%-S(%d+)(.*)$')
+  if mst and ends_word(mrest) then return { id = mst .. '-S' .. mnum, kind = 'storyline' }, U.trim(mrest) end
   local m1, m2, after = line:match('^S(%d+)%.(%d+)(.*)$')
   if m1 and ends_word(after) then return { id = 'S' .. m1 .. '.' .. m2, kind = 'montage' }, U.trim(after) end
   local n, suf2, after2 = line:match('^S(%d+)([a-z]?)(.*)$')
@@ -284,7 +295,7 @@ local function tokenize(s)
       elseif rest:match('^d:') then m = { sym = 'd:', len = 2 }
       elseif rest:match('^tbl:') or rest:match('^gen:') then m = { sym = 'tbl:', len = 4 }   -- gen: is pre-v1.7 (core §4.3)
       elseif rest:match('^%?') then m = { sym = '?', len = 1 }
-      elseif i == 1 and rest:match('^!%s') then m = { sym = '!', len = 1 } end
+      elseif i == 1 and rest:match('^![%s%a%[]') then m = { sym = '!', len = 1 } end
     end
     if m then m.pos = i; marks[#marks + 1] = m; i = i + m.len else i = i + 1 end
   end
@@ -307,10 +318,11 @@ end
 local function has_dice(t)
   return t:match('%d[dD]%d') or t:match('%f[%w][dD]%d') or t:match('[dD]%%') or t:match('[dD]F') or t:find('{', 1, true)
 end
--- "[6, 4d, 5, 3]": individual results; a trailing d marks a dropped die
+-- "[6, 4d, 5, 3]": individual results; a trailing d marks a dropped die. Dice rollers also mark
+-- exploded (6!), successful (8*) and failed (2_) dice.
 local function is_faces_list(inner)
   for piece in (inner .. ','):gmatch('([^,]*),') do
-    if not U.trim(piece):match('^[%+%-]?%d+[dD]?$') then return false end
+    if not U.trim(piece):match('^[%+%-]?%d+[dD]?[!%*_]*$') then return false end
   end
   return true
 end
@@ -367,7 +379,7 @@ end
 
 -- Take "[…]" individual results out of `s` into d.faces (and d.keep when dice are marked dropped).
 local function take_faces(d, s)
-  local fb = s:match('%[([%d,%s%-%+dD]+)%]')
+  local fb = s:match('%[([%d,%s%-%+dD!%*_]+)%]')
   if not (fb and is_faces_list(fb)) then return s end
   d.faces, d.keep = {}, {}
   local marked = false
@@ -377,7 +389,7 @@ local function take_faces(d, s)
     marked = marked or m ~= ''
   end
   if not marked then d.keep = nil end
-  return (s:gsub('%s*%[[%d,%s%-%+dD]+%]', ''))
+  return (s:gsub('%s*%[[%d,%s%-%+dD!%*_]+%]', ''))
 end
 
 -- "d20+3=17"  "2d6=2,4 keep highest"  "4d6=6,6,4,2"  "2d6[4, 4]=8"  "d%=42"  "5d10>=7 =3"
@@ -399,7 +411,9 @@ local function parse_dice_part(expr)
   local left, right = expr:match('^(.-)=(.*)$')
   if not left then return finish(take_faces(d, U.trim(expr))) end   -- "2d100[74,87]": results, no total
   left, right = take_faces(d, left), U.trim(right)
-  if right:match('[dD]%d+%s*=') then                                -- "d8=3,d10=7": several rolls, verbatim
+  -- several rolls, verbatim: "d8=3,d10=7", "d20+2=15, d20+2=9", or one die with several totals "d20+2=15,9"
+  local one = left:match('^%s*1?[dD]%d+%s*[%+%-]?%s*%d*%s*$')
+  if right:match('%f[%w]%d*[dD]%d+[%s%w%+%-]*=') or (one and not d.faces and right:match('^%-?%d+[%d,%s%-]*,[%d,%s%-]*$')) then
     d.expr, d.multi = U.trim(expr), true
     return d
   end
@@ -474,6 +488,13 @@ local function parse_roll(ctx, text, items)
       return r
     end
   end
+  -- one labelled roll: "d: 4d6dl1 // STR=15"
+  local le, ln, lt = s:match('^(%S+)%s*//%s*([^=]-)%s*=%s*(%-?%d+)$')
+  if le and has_dice(le) and not le:find('=%-?%d+$') then
+    r.dice, r.desc = parse_dice_part(le .. '=' .. lt), ln
+    check_dice(ctx, r.dice)
+    return r
+  end
   -- trailing description: "d: Ability 4d6dl1=11 // Ability score"
   local main_part, desc = s:match('^(.-)%s+//%s*(.*)$')
   if main_part then s = U.trim(main_part); r.desc = desc ~= '' and desc or nil end
@@ -481,6 +502,12 @@ local function parse_roll(ctx, text, items)
   if c then
     left, r.cmp = U.trim(s:sub(1, c.a - 1)), c.sym
     local right = U.trim(s:sub(c.b + 1))
+    -- "d: 5≥4 S": outcome flag without "->" (deprecated in v1.7, core §E.3)
+    local before_flag, flag = right:match('^(%S+)%s+([SF])$')
+    if flag then
+      right, r.outcome_text = before_flag, flag
+      r.outcome = segs_from(ctx, flag, items)
+    end
     if right ~= '' then r.target = segs_from(ctx, right, items) end
   end
   -- label / expression split
@@ -561,10 +588,12 @@ local function parse_table(ctx, text, items)
     end
   end
   if not row.cards then                                             -- name + roll
-    local toks, k = {}, nil
+    local toks, k, depth = {}, nil, 0
     for w in body:gmatch('%S+') do
       toks[#toks + 1] = w
-      if not k and (#toks > 1 and looks_like_expr_token(w) or #toks == 1 and w:find('=', 1, true)) then k = #toks end
+      if w:sub(1, 1) == '(' and not w:match('^%b()[dD]') then depth = depth + 1 end   -- "(custom d6 tables)" is part of the name
+      if not k and depth == 0 and (#toks > 1 and looks_like_expr_token(w) or #toks == 1 and w:find('=', 1, true)) then k = #toks end
+      if depth > 0 and w:sub(-1) == ')' then depth = depth - 1 end
     end
     if k then
       row.name = k > 1 and table.concat(toks, ' ', 1, k - 1) or nil
@@ -608,8 +637,9 @@ end
 local function finalize_beat(beat)
   local first_q
   for i, row in ipairs(beat.rows) do
-    local tt = P.tone(row.r == 'answer' and row.text or (row.r == 'roll' or row.r == 'table') and row.outcome_text or nil)
-    if tt and (row.r ~= 'table' or tt ~= 'neutral') then beat.tone = tt end
+    -- "tbl:" gives content, never a verdict (core §3.2.2): only answers and rolls colour the beat
+    local tt = P.tone(row.r == 'answer' and row.text or row.r == 'roll' and row.outcome_text or nil)
+    if tt then beat.tone = tt end
     if row.r == 'question' and not first_q then first_q = i end
   end
   -- open question: a "?" with nothing resolving it
@@ -657,6 +687,45 @@ local function block_marker(line)
   if dn then return 'close', dn == 'STATUS' and 'DUNGEON STATUS' or dn, '' end
   local on = line:match('^%-%-%-%s*([%u][%u ]*[%u])%s*%-%-%-$')
   if on then return 'open', on, '' end
+end
+
+-- Analog RESOURCES lines (Resource Tracking add-on §4) read as the tags they stand for:
+--   PC:  Kael | HP 12/15            -> [PC:Kael|HP 12/15]
+--   Wealth: Gold 52 | Silver 8      -> [Wealth:<the PC named above>|Gold 52|Silver 8]
+--   Inv: Shield (cracked), Torch ×2 -> [Inv:Shield|cracked] [Inv:Torch|×2]   (may run over several lines)
+-- Returns the tag line and the index of the last line used, or nil and i.
+local ANALOG_RES = { PC = true, Wealth = true, Inv = true }
+local function analog_resources(lines, i)
+  local ty, body = U.trim(lines[i]):match('^(%a+)%s*:%s*(.-)%s*$')
+  if not ANALOG_RES[ty] or body == '' or body:match('^"') then return nil, i end
+  if ty == 'PC' then return '[PC:' .. body:gsub('%s*|%s*', '|') .. ']', i end
+  if ty == 'Wealth' then
+    local owner = 'Party'
+    for k = i - 1, 1, -1 do
+      local pc = U.trim(lines[k]):match('^PC%s*:%s*([^|]-)%s*|') or lines[k]:match('%[PC:([^|%]]+)')
+      if pc then owner = pc; break end
+    end
+    return '[Wealth:' .. owner .. '|' .. body:gsub('%s*|%s*', '|') .. ']', i
+  end
+  while lines[i + 1] and lines[i + 1]:match('^%s+%S') and not U.trim(lines[i + 1]):match('^%a+%s*:') do
+    i = i + 1
+    body = body:gsub(',$', '') .. ', ' .. U.trim(lines[i])
+  end
+  local out = {}
+  for _, piece in ipairs(U.split_top(body, ',')) do
+    piece = U.trim(piece)
+    local vals = {}
+    local rest, note = piece:match('^(.-)%s*%(([^()]*)%)$')
+    if rest and rest ~= '' then piece = rest else note = nil end
+    local name, n, unit = piece:match('^(.-)%s*×%s*(%d+)%s*(.*)$')
+    if name and name ~= '' then
+      vals[1] = '×' .. n
+      if unit ~= '' then vals[2] = unit end
+    else name = piece end
+    if note then vals[#vals + 1] = note end
+    if name ~= '' then out[#out + 1] = '[Inv:' .. name .. (#vals > 0 and ('|' .. table.concat(vals, '|')) or '') .. ']' end
+  end
+  return table.concat(out, ' '), i
 end
 
 function P.parse_block(ctx, text)
@@ -784,10 +853,12 @@ function P.parse_block(ctx, text)
   local function round_marker(line)
     local mk, num, rest = line:match('^(Rd)(%d+)(.*)$')
     if not mk then mk, num, rest = line:match('^(Tn)(%d+)(.*)$') end
+    local upto = rest and rest:match('^[%-–]+(%d+)')                   -- "Tn4-6": several turns at once
+    if upto then rest = rest:gsub('^[%-–]+%d+', '') end
     if not (mk and (rest == '' or rest:match('^[%s%(:]'))) then return false end
     flush()
     end_round()
-    local item = { t = 'round', marker = mk, n = tonumber(num) }
+    local item = { t = 'round', marker = mk, n = upto and (num .. '–' .. upto) or tonumber(num) }
     rest = U.trim(rest)
     if mk == 'Tn' then
       local phase, r2 = rest:match('^(%a+):%s*(.*)$')
@@ -874,6 +945,11 @@ function P.parse_block(ctx, text)
         line = '[R:' .. rid .. (st ~= '' and ('|status:' .. st) or '') .. ((desc and desc ~= '') and ('|' .. desc) or '') .. ']'
       end
     end
+    if ctx.stack[#ctx.stack] == 'RESOURCES' then
+      local joined
+      joined, i = analog_resources(lines, i)
+      line = joined or line
+    end
     local kind, bname, after = block_marker(line)
     local header = items[#items] and items[#items].t == 'header'
     local open = select(2, line:gsub('%[', '')) - select(2, line:gsub('%]', ''))
@@ -902,7 +978,7 @@ function P.parse_block(ctx, text)
     elseif line:match('^===.-===$') then                               -- analog header  === Session 1 ===
       flush()
       push({ t = 'header', title = U.trim(line:match('^===%s*(.-)%s*===$')), fields = {} })
-    elseif header and line:match('^%[[%a][%w ]*%]%s+%S') and not line:match('^%[[%u ]+%]') then   -- [Date]  2025-09-03
+    elseif header and line:match('^%[[%a][%w ]*%]%s+%S') and not BLOCK_NAMES[line:match('^%[([^%]]*)%]')] then   -- [Date]  2025-09-03, [GM]  Ann
       local k, v = line:match('^%[([%a][%w ]*)%]%s+(.*)$')
       local f = items[#items].fields
       f[#f + 1] = { key = k, segs = segs_from(ctx, extract_brackets(v)) }
@@ -990,10 +1066,17 @@ local DETECT = {
   '^@', '^%?%s', '^d:', '^tbl:', '^gen:', '^%->', '^=>', '^%[#?[%a][%w_]*:', '^[ST]?%d*%-?S%d+[a-z%.%d]*%f[%s%z]',
   '^Rd%d', '^Tn%d', '^%[/?[A-Z][A-Z ]+%]', '^%(%a[%w_ ]-:', '^[PN]C?%s*%(?.-%)?:%s*"',
   '^%-%-%- ', '^===', '^\\%-%-%-', '^! ', '^d%b():', '^%d+:',
+  '^[%a][%w \'-]*:%s*%d*[dD]%d+%s*=.-%->',                          -- generator axis: "Role: d6=3 -> Merchant"
 }
 function P.looks_like_lonelog(text)
   local total, hit = 0, 0
-  for _, line in ipairs(U.split_lines(text)) do
+  -- an analog header (=== Session 1 ===, with its [Field] lines), a known --- BLOCK --- or a \--- document ---\ settles it
+  local first = U.trim(text):match('^[^\r\n]*')
+  local kind, name = block_marker(first)
+  if kind == 'open' and BLOCK_NAMES[name] then return true end
+  if first:match('^\\%-%-%-') and text:match('%-%-%-\\%s*$') then return true end   -- in-fiction document
+  if first:match('^===%s*%S.-===$') and text:match('\n%s*%[%u[%w ]*%]%s+%S') then return true end
+  for _, line in ipairs(join_logical(U.split_lines(text))) do        -- a multi-line tag counts as one line
     local l = U.trim(line)
     if l ~= '' then
       total = total + 1
