@@ -129,6 +129,7 @@ lonelog:
   map: true           # generate dungeon maps from [R:] tags
   auto-roster: true   # per-round state roster in combat
   session-summary: true  # "what changed this session" box at the end of each session
+  split-sessions: false  # HTML: fold sessions: true, or scenes to fold scenes too
   checks: true        # warn about likely mistakes in the log when rendering
   stats: true         # Stats drawer (HTML) and the dice and tables summary in the PDF index
   stats-edge-words: "boon=adv, bane=dis"   # extra words meaning advantage / disadvantage
@@ -139,6 +140,12 @@ Placeholders: put `::: {.lonelog-index types="N,L"}\n:::`, `::: {.lonelog-map}\n
 ## Session summaries
 
 At the end of every `## Session` heading's section, a box lists what changed in that session: elements that first appeared, then for each one that changed its status (open → closed, alive → dead), clocks, tracks and timers, stats and usage dice (HP 6 → 3, Supply d8 → d6), counts, and values added or removed. Interludes (`## Interlude …`) are not summarised. Turn it off with `session-summary: false`.
+
+## Long logs: foldable sessions
+
+With `split-sessions: true`, every `##` section of the HTML page (sessions, interludes) can be folded by clicking its heading. The page opens on the latest session, with the earlier ones folded. `split-sessions: scenes` also folds the scenes written as headings (`### S1 …`) and opens on the latest one.
+
+Folded sections open by themselves when something leads into them: the table of contents, a link to a heading, the codex and its text search, the stats, highlighted mentions. *Unfold all* in the toolbar opens everything, for example to use the browser's own search. Printing always includes the whole log, and the PDF is not affected.
 
 ## Campaign dates
 

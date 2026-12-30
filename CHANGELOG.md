@@ -4,6 +4,10 @@ All notable changes to this extension are recorded here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the extension uses [Semantic Versioning](https://semver.org/) (see [Versioning](README.md#versioning) in the README). Each release states the Lonelog notation version it supports.
 
+## Unreleased
+
+- New option `split-sessions` to fold sessions in long HTML logs: `true` folds sessions, `scenes` folds scenes too. Off by default ([#3](https://github.com/marcodallavecchia/quarto-lonelog/issues/3)).
+
 ## 0.2.0 - 2026-12-30
 
 - Parse correctly all example from Lonelog 1.7, all included add-ons and deprecated forms

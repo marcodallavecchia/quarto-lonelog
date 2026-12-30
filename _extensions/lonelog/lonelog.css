@@ -90,6 +90,20 @@ h2.ll-interlude { border-bottom-style: dashed; font-style: italic; }
 .ll-callout.ll-goals { border-left: 4px solid var(--ll-good); }
 .ll-callout.ll-hook { border-left: 4px solid var(--ll-event); }
 
+/* foldable sessions and scenes (split-sessions); on paper everything is printed */
+.ll-foldable { cursor: pointer; }
+.ll-fold { display: inline-grid; place-items: center; width: 1.1em; height: 1.1em; padding: 0; margin: 0 .3em 0 0; border: 0; border-radius: 4px; background: none; color: inherit; font-size: .8em; vertical-align: .05em; cursor: pointer; opacity: .6; }
+.ll-foldable:hover .ll-fold, .ll-fold:focus-visible { opacity: 1; }
+.ll-fold::before { content: ""; width: .5em; height: .5em; border: solid currentColor; border-width: 0 .14em .14em 0; transform: translateY(-.12em) rotate(45deg); transition: transform .15s; }
+.ll-folded > .ll-foldable .ll-fold::before { transform: translateX(-.12em) rotate(-45deg); }
+.ll-scene > .ll-fold { margin-right: -.2em; align-self: center; }
+@media print { .ll-fold { display: none; } }
+@media screen {
+  .ll-folded > :not(:first-child) { display: none !important; }
+  section.ll-folded > h2.ll-foldable { margin-top: 1.2rem; }
+  section.ll-folded > .ll-scene { margin-top: .8rem; }
+}
+
 h3.ll-scene, h4.ll-scene { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; margin: 2rem 0 .35rem; font-weight: 600; }
 .ll-sid, .ll-sceneline .ll-sid {
   display: inline-block; font: 700 .68em/1 var(--ll-mono); letter-spacing: .02em;
