@@ -4,6 +4,15 @@ All notable changes to this extension are recorded here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the extension uses [Semantic Versioning](https://semver.org/) (see [Versioning](README.md#versioning) in the README). Each release states the Lonelog notation version it supports.
 
+## 0.2.0 - 2026-12-30
+
+- Parse correctly all example from Lonelog 1.7, all included add-ons and deprecated forms
+- Table outcomes are treated as content and not verdict both in tone highlight and statistics
+- Other small enhancements on dice rolls notation parsing
+- Added some analogue syntax support
+
+[PR#1](https://github.com/marcodallavecchia/quarto-lonelog/pull/1) - Thanks @zeruhur!
+
 ## 0.1.0 - 2026-12-28
 
 First public version. Supports Lonelog 1.7. Requires Quarto 1.7 or newer; tested on 1.11.
