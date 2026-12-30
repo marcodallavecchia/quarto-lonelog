@@ -36,6 +36,9 @@ local function read_opts(meta)
     for k, f in pairs(BOOL_OPTS) do o[f] = meta_bool(m[k], o[f]) end
     for k, f in pairs(STR_OPTS) do if m[k] then o[f] = stringify(m[k]) end end
     o.theme = o.theme:lower()
+    -- false | true (sessions) | scenes (sessions and scenes)
+    local split = m['split-sessions']
+    o.split = split ~= nil and stringify(split):lower() == 'scenes' and 'scenes' or meta_bool(split, false)
   elseif m ~= nil and meta_bool(m, true) == false then
     o.auto = false
   end

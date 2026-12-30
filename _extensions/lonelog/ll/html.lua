@@ -731,7 +731,7 @@ function H.data_script(R)
   for k, v in pairs(T.TYPES) do types[k] = { label = v.label, plural = v.plural, order = v.order } end
   local rolls = (R.opts.stats ~= false and R.rolls and #R.rolls > 0) and Stats.export(R.rolls) or U.array()
   local blob = { snaps = snaps, elems = list_or_array(elems), types = types, sessions = list_or_array(sessions), rolls = rolls,
-    options = { theme = R.opts.theme or 'none', picker = R.opts.theme_picker ~= false, toolbar = R.opts.toolbar ~= false, codex = R.opts.codex ~= false, stats = R.opts.stats ~= false } }
+    options = { theme = R.opts.theme or 'none', picker = R.opts.theme_picker ~= false, toolbar = R.opts.toolbar ~= false, codex = R.opts.codex ~= false, stats = R.opts.stats ~= false, split = R.opts.split or false } }
   return '<script type="application/json" id="ll-data">' .. U.json(blob) .. '</script>'
 end
 

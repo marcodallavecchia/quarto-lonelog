@@ -298,13 +298,82 @@
     step(1);
   }
   function step(d) {
-    var vis = hlList.filter(visible);
-    if (!vis.length) return;
-    var cur = hlList[hlPos], i = vis.indexOf(cur);
-    i = i < 0 ? (d > 0 ? 0 : vis.length - 1) : (i + d + vis.length) % vis.length;
-    hlPos = hlList.indexOf(vis[i]);
-    vis[i].scrollIntoView({ block: "center", behavior: "smooth" });
+    var n = hlList.length, i = hlPos;
+    for (var k = 0; k < n; k++) {
+      i = i < 0 ? (d > 0 ? 0 : n - 1) : (i + d + n) % n;
+      reveal(hlList[i]);
+      if (!visible(hlList[i])) continue;     // hidden by a reader toggle
+      hlPos = i;
+      hlList[i].scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
+    }
   }
+
+  /* ---------- foldable sessions and scenes (option split-sessions) ---------- */
+  var folds = [], foldAllBtn = null;
+  function setFold(sec, folded) {
+    sec.classList.toggle("ll-folded", folded);
+    sec.querySelector(".ll-fold").setAttribute("aria-expanded", folded ? "false" : "true");
+    if (foldAllBtn) foldAllBtn.textContent = anyFolded() ? "Unfold all" : "Fold all";
+  }
+  function anyFolded() { return folds.some(function (s) { return s.classList.contains("ll-folded"); }); }
+  // open every folded section around a node, so it can be scrolled to
+  function reveal(n) {
+    folds.forEach(function (s) { if (s.classList.contains("ll-folded") && s.contains(n)) setFold(s, false); });
+  }
+  if (opt.split && !doc.querySelector(".reveal")) (function () {
+    var sessions = Array.prototype.slice.call(doc.querySelectorAll("section.ll-session, section.ll-interlude"));
+    var scenes = opt.split === "scenes" ? Array.prototype.slice.call(doc.querySelectorAll("section.ll-scene")) : [];
+    sessions.concat(scenes).forEach(function (sec) {
+      var h = sec.firstElementChild;
+      if (!h || !/^H[1-6]$/.test(h.tagName)) return;
+      var b = el("button", "ll-fold"); b.type = "button";
+      b.setAttribute("aria-label", "Show or hide: " + h.textContent.trim());
+      h.insertBefore(b, h.firstChild);
+      h.classList.add("ll-foldable");
+      h.addEventListener("click", function (ev) {
+        if (ev.target.closest("a, .ll-tag")) return;
+        setFold(sec, !sec.classList.contains("ll-folded"));
+      });
+      folds.push(sec);
+    });
+    if (!folds.length) return;
+
+    // start on the latest session (and its latest scene); whatever follows it stays open too
+    // (any "##" heading counts as a session: skip an index or appendix, which holds no play)
+    var all = sessions.filter(function (s) { return s.classList.contains("ll-session"); });
+    var last = all.filter(function (s) { return s.querySelector(".ll-beat, .ll-scene, .ll-sceneline, .ll-sessionmeta"); }).pop() || all.pop();
+    var lastScene = scenes.filter(function (s) { return last && last.contains(s); }).pop();
+    folds.forEach(function (s) {
+      var keep = scenes.indexOf(s) >= 0 ? s === lastScene : !last || sessions.indexOf(s) >= sessions.indexOf(last);
+      setFold(s, !keep);
+    });
+
+    // Quarto's table of contents marks the last section whose offsetTop is above the viewport; a hidden
+    // section reports 0 and would always win, so report it as out of reach instead
+    var top = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetTop");
+    if (top && top.get) doc.querySelectorAll("main section").forEach(function (s) {
+      Object.defineProperty(s, "offsetTop", { configurable: true, get: function () { return s.getClientRects().length ? top.get.call(s) : Infinity; } });
+    });
+
+    // links into a folded section (table of contents, cross-references, the page's own #address) open it
+    function target(hash) {
+      var id = (hash || "").slice(1);
+      if (!id) return null;
+      try { id = decodeURIComponent(id); } catch (e) {}
+      return doc.getElementById(id);
+    }
+    doc.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("a[href*='#']");
+      if (a && a.pathname === location.pathname && a.host === location.host) reveal(target(a.hash));
+    }, true);
+    function goToHash() {
+      var t = target(location.hash);
+      if (t) { reveal(t); t.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", goToHash);
+    goToHash();
+  })();
 
   /* ---------- map: one level at a time when a dungeon has several ---------- */
   doc.querySelectorAll("figure.ll-mapfig").forEach(function (fig) {
@@ -345,6 +414,18 @@
     b.addEventListener("click", function () { on = !on; store(o[0], on ? "1" : "0"); apply(); });
     tb.appendChild(b);
   });
+  if (folds.length) {
+    foldAllBtn = el("button", null, anyFolded() ? "Unfold all" : "Fold all"); foldAllBtn.type = "button";
+    foldAllBtn.title = "Open or close every session";
+    foldAllBtn.addEventListener("click", function () {
+      var folded = !anyFolded();
+      // the section being read, to stay there once the page changes height
+      var here = folds.filter(function (s) { var r = s.getBoundingClientRect(); return r.height && r.top < window.innerHeight / 2 && r.bottom > 0; })[0];
+      folds.forEach(function (s) { setFold(s, folded); });
+      if (here) here.scrollIntoView();
+    });
+    tb.appendChild(foldAllBtn);
+  }
   if (opt.picker !== false) {
     var sel = el("select"); sel.setAttribute("aria-label", "Theme"); sel.title = "Theme";
     THEMES.forEach(function (t) { var o = el("option", null, t[1]); o.value = t[0]; sel.appendChild(o); });
@@ -405,6 +486,7 @@
   function flashTo(n) {
     if (!n) return;
     closeCodex(); closeStats();
+    reveal(n);
     n.scrollIntoView({ block: "center", behavior: "smooth" });
     n.classList.remove("ll-flash"); void n.offsetWidth; n.classList.add("ll-flash");
     setTimeout(function () { n.classList.remove("ll-flash"); }, 1700);
