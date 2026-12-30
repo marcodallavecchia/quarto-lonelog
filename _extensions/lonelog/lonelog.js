@@ -15,7 +15,7 @@
   var snaps = data.snaps || [], elems = data.elems || [], types = data.types || {};
   var opt = data.options || {};
   var DARK_THEMES = { scifi: 1, terminal: 1 };   // always dark
-  var ADAPTIVE_THEMES = { fantasy: 1 };          // follow the site's light / dark mode
+  var ADAPTIVE_THEMES = { fantasy: 1, noir: 1 }; // follow the site's light / dark mode
   var THEMES = [["none", "Default"], ["fantasy", "Fantasy"], ["scifi", "Sci-fi"], ["noir", "Noir"], ["terminal", "Terminal"]];
   var byKey = {};
   elems.forEach(function (e) { byKey[e.key] = e; });
